@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f6ba93">
   <meta property="og:type" content="website">
   <meta property="og:title" content="We Speak">
-  <meta property="og:description" content="Розмовна американська англійська онлайн. 70% заняття говориш ти. Перше заняття — безкоштовно.">
+  <meta property="og:description" content="Розмовна американська англійська онлайн. 70% заняття говорите ви. Перше заняття — безкоштовно.">
   <meta property="og:image" content="https://sviatenglish.netlify.app/assets/img/og.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
     })()
   </script>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=9">
 </head>
 <body>
 <!-- Icon set (stroke icons, one weight) -->
@@ -42,12 +42,14 @@
   <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M18 8a3 3 0 0 1 0 6"/><path d="M10 8v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-5"/><path d="M12 8l4.524-3.77A.9.9 0 0 1 18 4.922v12.156a.9.9 0 0 1-1.476.692L12 14H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h8"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2C12.8 8 16 11.2 22 12C16 12.8 12.8 16 12 22C11.2 16 8 12.8 2 12C8 11.2 11.2 8 12 2Z"/></symbol>
   <symbol id="i-clip" viewBox="0 0 24 24"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5-6.5a3 3 0 0 0-6-6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5-6.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5L7 20"/></symbol>
 </svg>
 
 <div class="page">
   <a class="skip" href="#main" data-i18n="skip">До змісту</a>
 
-  <!-- NAV -->
+  <!-- NAV: pinned to the top on desktop/tablet (.topbar); app.js adds .is-stuck once the page is scrolled -->
+  <div class="topbar">
   <header class="nav wrap rise">
     <a href="#top" class="wordmark"><span class="dot" aria-hidden="true"></span>we speak</a>
     <nav aria-label="Main" class="nav-links">
@@ -64,6 +66,7 @@
       <a class="btn btn-sm nav-cta" href="#book" data-i18n="nav.cta">Безкоштовне пробне</a>
     </div>
   </header>
+  </div>
 
   <main id="main">
     <!-- HERO -->
@@ -75,11 +78,11 @@
             <img src="assets/img/sam.png" alt="Викладач школи We Speak" width="1400" height="1378" fetchpriority="high">
           </picture>
         </div>
-        <div class="badge"><b>70%</b><span data-i18n="cards.talkText">часу на занятті говориш ти</span></div>
+        <div class="badge"><b>70%</b><span data-i18n="cards.talkText">часу на занятті говорите ви</span></div>
       </div>
       <div class="wrap hero-inner">
         <div class="hero-text">
-          <h1 class="rise d1"><span data-i18n="heads.hero.0">Говори англійською</span> <span class="hl" data-i18n="heads.hero.1">вільно з&nbsp;We&nbsp;Speak</span></h1>
+          <h1 class="rise d1"><span data-i18n="heads.hero.0">Заговоріть англійською</span> <span class="hl" data-i18n="heads.hero.1">вільно з&nbsp;We&nbsp;Speak</span></h1>
           <p class="lead rise d2" data-i18n="hero.lead">Розмовна англійська, яку використовують носії. Долаємо барʼєри з першого уроку.</p>
           <div class="hero-actions rise d3">
             <div class="cta-stack">
@@ -102,14 +105,14 @@
     <section class="goal on-dark" aria-labelledby="goal-h">
       <div class="wrap split">
         <div class="reveal goal-left">
-          <h2 id="goal-h" class="h2"><span data-i18n="heads.goal.0">Для чого тобі</span> <span class="hl" data-i18n="heads.goal.1">англійська?</span></h2>
+          <h2 id="goal-h" class="h2"><span data-i18n="heads.goal.0">Для чого вам</span> <span class="hl" data-i18n="heads.goal.1">англійська?</span></h2>
           <p class="body" data-i18n="goal.lead">Оберіть свій напрямок. Кожен план буде сфокусований на ваших цілях та потребах.</p>
-          <div class="chips" id="goal-chips" role="group" aria-label="Для чого тобі англійська?" data-i18n-aria="goal.chipsLabel"></div>
+          <div class="chips" id="goal-chips" role="group" aria-label="Для чого вам англійська?" data-i18n-aria="goal.chipsLabel"></div>
+          <a class="btn goal-cta" href="#book"><span data-i18n="goal.cta">Записатися на пробне заняття</span> <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div class="reveal goal-right">
-          <p class="muted-light" data-i18n="goal.pre">Тобі точно сюди, якщо:</p>
+          <p class="muted-light" data-i18n="goal.pre">Вам точно сюди, якщо:</p>
           <ul class="fits" id="fits" aria-live="polite"></ul>
-          <p class="body"><strong class="focus-label" data-i18n="goal.focusLabel">Фокус занять:</strong> <span id="goal-focus"></span></p>
         </div>
       </div>
     </section>
@@ -140,6 +143,8 @@
             <span class="sticker f-tag" data-i18n="founder.tag">@english_with_sam7</span>
           </div>
           <div class="founder-body">
+            <h3 class="f-name" data-i18n="founder.name">Святослав, або Сем</h3>
+            <div class="f-video video-box" id="f-video"></div>
             <p class="f-intro" id="f-intro"></p>
             <p class="f-label"><svg class="spark" aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="founder.bgTitle">Бекграунд та результати</span></p>
             <ul class="f-facts" id="f-facts"></ul>
@@ -173,7 +178,7 @@
     <section id="prices" class="sec" aria-labelledby="prices-h">
       <div class="wrap">
         <div class="price-head reveal">
-          <h2 id="prices-h" class="h2"><span data-i18n="heads.price.0">Обери свій</span> <span class="hl" data-i18n="heads.price.1">формат</span></h2>
+          <h2 id="prices-h" class="h2"><span data-i18n="heads.price.0">Оберіть свій</span> <span class="hl" data-i18n="heads.price.1">формат</span></h2>
           <div class="chips" id="fmt-chips" role="group" aria-label="Формат занять" data-i18n-aria="price.fmtLabel"></div>
           <ul class="fmt-lines" id="fmt-lines"></ul>
         </div>
@@ -197,17 +202,17 @@
         <form class="coupon reveal" id="book-form" name="trial" method="POST" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="trial">
           <input type="hidden" name="package" id="f-package" value="">
-          <p class="sr"><label>Не заповнюй: <input name="bot-field"></label></p>
+          <p class="sr"><label>Не заповнюйте: <input name="bot-field"></label></p>
           <span class="notch notch-top" aria-hidden="true"></span>
           <span class="notch notch-bottom" aria-hidden="true"></span>
           <span class="perf" aria-hidden="true"></span>
           <div class="coupon-left">
             <h2 id="book-h" data-i18n="form.h2">Перше заняття — безкоштовно</h2>
-            <p data-i18n="form.lead">Залиш контакти, і я напишу тобі протягом дня, щоб обрати час.</p>
+            <p data-i18n="form.lead">Залиште контакти, і ми напишемо вам протягом дня, щоб обрати час.</p>
           </div>
           <div class="coupon-right" id="form-fields">
-            <label class="sr" for="f-name" data-i18n="form.name">Твоє імʼя</label>
-            <input class="field" id="f-name" name="name" type="text" placeholder="Твоє імʼя" data-i18n-placeholder="form.name" autocomplete="name" required>
+            <label class="sr" for="f-name" data-i18n="form.name">Ваше імʼя</label>
+            <input class="field" id="f-name" name="name" type="text" placeholder="Ваше імʼя" data-i18n-placeholder="form.name" autocomplete="name" required>
             <label class="sr" for="f-handle" data-i18n="form.handle">Telegram або Instagram</label>
             <input class="field" id="f-handle" name="handle" type="text" placeholder="Telegram або Instagram" data-i18n-placeholder="form.handle" required>
             <label class="sr" for="f-phone" data-i18n="form.phone">Телефон</label>
@@ -217,8 +222,8 @@
             <button type="submit" class="btn btn-dark btn-full"><span data-i18n="form.submit">Записатися на безкоштовне пробне</span> <span class="arr" aria-hidden="true">→</span></button>
           </div>
           <div class="coupon-right thanks" id="form-thanks" role="status" hidden>
-            <p data-i18n="form.thanks">Дякую! Я напишу тобі протягом дня.</p>
-            <a class="btn btn-dark" href="https://t.me/english_sam7" target="_blank" rel="noopener"><span data-i18n="form.orTelegram">Або напиши мені одразу в Telegram</span> <span class="arr" aria-hidden="true">→</span></a>
+            <p data-i18n="form.thanks">Дякуємо! Ми напишемо вам протягом дня.</p>
+            <a class="btn btn-dark" href="https://t.me/english_sam7" target="_blank" rel="noopener"><span data-i18n="form.orTelegram">Або напишіть нам одразу в Telegram</span> <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </form>
       </div>
@@ -236,7 +241,11 @@
         <a href="#faq" data-i18n="nav.faq">Питання</a>
       </nav>
       <div class="foot-bottom">
-        <span class="copy">© <span id="year">2026</span> We Speak</span>
+        <div class="foot-legal">
+          <span class="copy">© <span id="year">2026</span> We Speak</span>
+          <a href="offer.html" data-i18n="foot.offer">Договір оферти</a>
+          <a href="privacy.html" data-i18n="foot.privacy">Політика конфіденційності</a>
+        </div>
         <ul class="socials" aria-label="Ми в соцмережах" data-i18n-aria="foot.social">
           <li><a class="soc soc-fill" href="https://t.me/english_sam7" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg aria-hidden="true"><use href="#i-telegram"/></svg></a></li>
           <li><a class="soc" href="https://www.instagram.com/english_with_sam7/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
@@ -252,7 +261,7 @@
   <a class="btn mobile-cta" href="#book"><span data-i18n="mobileCta">Безкоштовне пробне заняття</span> <span class="arr" aria-hidden="true">→</span></a>
 </div>
 
-<script src="assets/js/content.js?v=3"></script>
-<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/content.js?v=6"></script>
+<script src="assets/js/app.js?v=9"></script>
 </body>
 </html>

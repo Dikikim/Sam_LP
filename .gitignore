@@ -1,5 +1,7 @@
-# Original full-size photo (43 MB) - web copies live in assets/img
-Photo/
+# Original full-size photo (43 MB) - web copies live in assets/img.
+# Photo/photos/ (pictures for "How learning works") is used by the site, so it stays in git.
+Photo/*
+!Photo/photos/
 
 .DS_Store
 Thumbs.db

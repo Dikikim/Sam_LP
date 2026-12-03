@@ -8,7 +8,7 @@
   // Lesson formats and packages live in content.js, in the same order as the booking form options
   var FORMATS = D.FORMATS
 
-  var state = { lang: initialLang(), goal: 'work', fmt: 'solo' }
+  var state = { lang: initialLang(), goal: 'work', fmt: 'solo', teacher: -1 }
 
   function $(id) { return document.getElementById(id) }
   function t() { return COPY[state.lang] }
@@ -87,20 +87,24 @@
     $('fits').innerHTML = c.goal.fits[state.goal].map(function (s) {
       return '<li class="fit"><span class="fit-ico">' + use('i-check') + '</span><span>' + esc(s) + '</span></li>'
     }).join('')
-    $('goal-focus').textContent = c.goal.focus[state.goal]
   }
 
-  // "How it works": puzzle pieces zig-zag left/right, a dashed route links the pins in their notches
+  // "How it works": puzzle pieces zig-zag left/right, a dashed route links the pins in their notches.
+  // Each piece has a picture under its text (STEP_IMAGES in content.js; null = empty frame).
   function renderSteps() {
     var s = t().steps
+    var pics = D.STEP_IMAGES || []
     var last = s.items.length - 1
     $('route').innerHTML = '<svg class="route-line" aria-hidden="true"><path/></svg><ol class="pieces">' +
       s.items.map(function (txt, i) {
         var side = i % 2 ? 'piece-r' : 'piece-l'
         var tone = (i % 4 === 0 || i % 4 === 3) ? ' piece-fill' : ''
+        var pic = pics[i]
+          ? '<figure class="piece-pic"><img src="' + esc(pics[i]) + '" alt="" loading="lazy" width="600" height="400"></figure>'
+          : '<figure class="piece-pic is-empty" aria-hidden="true">' + use('i-image') + '</figure>'
         return '<li class="piece ' + side + tone + '">' +
           '<span class="pin" aria-hidden="true">' + (i + 1) + '</span>' +
-          use('i-spark', 'spark') + '<p class="piece-text">' + esc(txt) + '</p>' +
+          use('i-spark', 'spark') + '<p class="piece-text">' + esc(txt) + '</p>' + pic +
           (i === 0 ? '<span class="sticker sticker-start">' + esc(s.start) + '</span>' : '') +
           (i === last ? '<span class="sticker sticker-finish">' + esc(s.finish) + '</span>' : '') +
           '</li>'
@@ -156,8 +160,26 @@
     svg.querySelector('path').setAttribute('d', d)
   }
 
+  // Video: YouTube link -> embedded player, other link -> <video>, null -> "coming soon" frame
+  function videoHtml(src, title, soon) {
+    if (!src) return '<div class="video-soon"><span class="play-btn" aria-hidden="true"></span><span>' + esc(soon) + '</span></div>'
+    var yt = /(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/.exec(src)
+    return yt
+      ? '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '" title="' + esc(title) + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+      : '<video src="' + esc(src) + '" title="' + esc(title) + '" controls preload="metadata" playsinline></video>'
+  }
+
+  // Founder video under the name
+  function renderFounderVideo(f) {
+    var box = $('f-video'), src = D.FOUNDER_VIDEO
+    if (src && box.getAttribute('data-src') === src) return // keep a playing video when the language switches
+    box.setAttribute('data-src', src || '')
+    box.innerHTML = videoHtml(src, f.videoTitle, f.videoSoon)
+  }
+
   function renderFounder() {
     var f = t().founder
+    renderFounderVideo(f)
     $('f-intro').innerHTML = rich(f.intro)
     $('f-facts').innerHTML = f.facts.map(function (x) {
       return '<li>' + use('i-spark', 'spark') + '<span>' + rich(x) + '</span></li>'
@@ -167,19 +189,65 @@
     }).join('')
   }
 
+  // Teachers: a click unfolds the card (video + longer bio). One open at a time; the open card spans the row.
   function renderTeachers() {
     var c = t().teachers
+    var videos = D.TEACHER_VIDEOS || []
     $('teacher-list').innerHTML = c.items.map(function (tc, i) {
       var photo = D.TEACHER_PHOTOS[i]
+      var open = i === state.teacher
       var pic = photo
         ? '<img src="' + esc(photo) + '" alt="' + esc(tc.name) + '" loading="lazy" width="400" height="400">'
         : use('i-user')
-      return '<article class="teacher">' +
+      // the panel is only filled while open, so closed cards load no video
+      var panel = open
+        ? '<div class="video-box">' + videoHtml(videos[i], c.videoTitle + ': ' + tc.name, c.videoSoon) + '</div>' +
+          '<div class="t-about">' + (tc.about || []).map(function (p) { return '<p>' + rich(p) + '</p>' }).join('') +
+          '<a class="btn btn-sm" href="#book">' + esc(c.cta) + ARROW + '</a></div>'
+        : ''
+      return '<article class="teacher' + (open ? ' is-open' : '') + '">' +
+        '<div class="teacher-card" data-teacher="' + i + '">' +
         '<div class="teacher-photo' + (photo ? '' : ' is-empty') + '">' + pic + '</div>' +
         '<div class="teacher-body"><h3>' + esc(tc.name) + '</h3><p class="teacher-role">' + esc(tc.role) + '</p>' +
         '<p class="teacher-text">' + esc(tc.text) + '</p>' +
-        '<ul class="tags">' + tc.tags.map(function (g) { return '<li>' + esc(g) + '</li>' }).join('') + '</ul></div></article>'
+        '<ul class="tags">' + tc.tags.map(function (g) { return '<li>' + esc(g) + '</li>' }).join('') + '</ul>' +
+        '<button type="button" class="teacher-more" data-teacher="' + i + '" aria-expanded="' + open + '" aria-controls="tch-' + i + '">' +
+        esc(open ? c.less : c.more) + '<span class="plus" aria-hidden="true"><span></span><span class="v"></span></span></button>' +
+        '</div></div>' +
+        '<div class="teacher-panel" id="tch-' + i + '"' + (open ? '' : ' hidden') + '>' + panel + '</div></article>'
     }).join('')
+    if (teacherIo) {
+      teacherIo.disconnect()
+      var openCard = document.querySelector('.teacher.is-open')
+      if (openCard) teacherIo.observe(openCard)
+    }
+  }
+
+  // An unfolded teacher folds back once its card has scrolled fully out of view (after being seen)
+  var teacherIo = 'IntersectionObserver' in window
+    ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) e.target.setAttribute('data-seen', '')
+        else if (e.target.hasAttribute('data-seen')) foldTeacher()
+      })
+    })
+    : null
+
+  // Fold the open teacher. If the list starts above the screen, hold its bottom edge in place
+  // so the content being read does not jump.
+  function foldTeacher() {
+    if (state.teacher === -1) return
+    var list = $('teacher-list'), root = document.documentElement
+    var keep = list.getBoundingClientRect().top < 0
+    var before = list.getBoundingClientRect().bottom
+    state.teacher = -1
+    if (keep) { root.style.overflowAnchor = 'none'; root.style.scrollBehavior = 'auto' }
+    renderTeachers()
+    if (keep) {
+      window.scrollBy(0, list.getBoundingClientRect().bottom - before)
+      root.style.overflowAnchor = ''
+      root.style.scrollBehavior = ''
+    }
   }
 
   function renderReviews() {
@@ -201,27 +269,24 @@
     }).join('')
     $('fmt-lines').innerHTML = p.lines[fmt.id].map(function (ln) { return '<li>' + esc(ln) + '</li>' }).join('')
 
-    // Packages rise like a staircase: the bigger the package, the taller the tile
+    // Compact package cards: lemon = most popular, peach = best value, the rest light blue
     var packs = fmt.packs, n = packs.length, base = packs[0][1]
-    var TONES = ['pkg-top', 'pkg-mint', 'pkg-butter'] // from the biggest package down
     var box = $('pkgs')
     box.style.setProperty('--n', n)
     box.setAttribute('data-n', n)
-    box.innerHTML = packs.map(function (pk, i) {
+    box.innerHTML = packs.map(function (pk) {
       var count = pk[0], per = pk[1]
       var save = (base - per) * count
       var pct = Math.round(save / (base * count) * 100)
-      var step = n > 1 ? i / (n - 1) : 1
-      var best = count === fmt.best
-      return '<div class="pkg ' + (TONES[n - 1 - i] || '') + (best ? ' pkg-best' : '') +
-        '" style="--h:' + Math.round(350 + 225 * step) + 'px;--mr:' + (18 * (1 - step)).toFixed(1) + '%">' +
-        (best ? '<p class="pkg-tag">' + esc(p.best) + '</p>' : '') +
-        '<p class="pkg-count">' + esc(p.lessons(count)) + '</p>' +
+      var tag = count === fmt.max ? 'max' : count === fmt.popular ? 'popular' : ''
+      return '<div class="pkg' + (tag ? ' pkg-' + tag : '') + '">' +
+        (tag ? '<p class="pkg-tag">' + esc(p[tag]) + '</p>' : '') +
+        '<div class="pkg-info"><p class="pkg-count">' + esc(p.lessons(count)) + '</p>' +
         '<p class="price">' + money(count * per) + '</p>' +
         '<p class="rate">' + money(per) + ' ' + esc(p[fmt.perKey]) + '</p>' +
         '<p class="pkg-valid">' + esc(pk[2] + ' ' + p.week + ' · ' + p.valid.replace('#', pk[3])) + '</p>' +
         (save > 0 ? '<p class="pkg-save">' + esc(p.save) + ' ' + money(save) + ' (' + pct + '%)</p>' : '') +
-        '<a class="tile-cta" href="#book" data-pick="' + count + '">' + esc(p.choose) + ARROW + '</a></div>'
+        '</div><a class="tile-cta" href="#book" data-pick="' + count + '">' + esc(p.choose) + ARROW + '</a></div>'
     }).join('')
   }
 
@@ -273,7 +338,9 @@
 
   /* ---------- Events ---------- */
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-lang],[data-goal],[data-fmt],[data-pick]')
+    // A click anywhere outside the unfolded teacher (or on a link inside it) folds it back
+    if (state.teacher !== -1 && (!e.target.closest('.teacher.is-open, [data-teacher]') || e.target.closest('.teacher-panel a'))) foldTeacher()
+    var el = e.target.closest('[data-lang],[data-goal],[data-fmt],[data-pick],[data-teacher]')
     if (!el) return
     if (el.hasAttribute('data-lang')) {
       var lang = el.getAttribute('data-lang')
@@ -289,6 +356,17 @@
     } else if (el.hasAttribute('data-fmt')) {
       state.fmt = el.getAttribute('data-fmt')
       renderPricing()
+    } else if (el.hasAttribute('data-teacher')) {
+      // Unfold the clicked teacher (or fold it back), then keep its card in view
+      var ti = Number(el.getAttribute('data-teacher'))
+      state.teacher = state.teacher === ti ? -1 : ti
+      renderTeachers()
+      var more = document.querySelector('.teacher-more[data-teacher="' + ti + '"]')
+      if (more) {
+        more.focus({ preventScroll: true })
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (state.teacher === ti) more.closest('.teacher').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' })
+      }
     } else if (el.hasAttribute('data-pick')) {
       // Carry the chosen package and format into the booking form
       var idx = FORMATS.map(function (f) { return f.id }).indexOf(state.fmt)
@@ -343,6 +421,18 @@
       cta.classList.toggle('is-hidden', !!(seen.top || seen.book))
     })
     ;['top', 'book'].forEach(function (id) { if ($(id)) ctaIo.observe($(id)) })
+  }
+
+  // Pinned header: once the page is scrolled it gets a backdrop and the language switch folds away
+  var topbar = document.querySelector('.topbar')
+  if (topbar) {
+    var stuck = null
+    var onScroll = function () {
+      var s = window.scrollY > 10
+      if (s !== stuck) { stuck = s; topbar.classList.toggle('is-stuck', s) }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
   }
 
   $('year').textContent = new Date().getFullYear()
