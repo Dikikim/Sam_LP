@@ -530,13 +530,19 @@ details.faq.reveal.is-in[open] { transform: none; }
   .teachers, .reviews { grid-template-columns: 1fr; }
   .teacher.is-open { display: flex; }
   .teacher-panel { padding: 0 10px 22px; }
+  /* card text, tags and the "more" button centred */
+  .teacher-body { align-items: center; text-align: center; }
+  .teacher-body .tags { justify-content: center; }
+  .teacher-more { align-self: center; }
   .rev { min-height: 0; padding: 28px 24px; }
 
   /* packages: two per row (one on narrow phones, see below) */
   .pkgs { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .price-head .h2 { text-align: center; }
+  .price-head .chips { justify-content: center; }
   .pkg:hover { transform: none; }
 
-  .faq-h { position: static; margin-bottom: 16px; }
+  .faq-h { position: static; margin-bottom: 16px; text-align: center; }
   details.faq summary { font-size: 17px; padding: 14px 20px; min-height: 64px; }
   details.faq p { padding: 0 20px 22px; font-size: 16px; }
   details.faq:hover, details.faq.reveal.is-in:hover { transform: none; }
@@ -547,9 +553,10 @@ details.faq.reveal.is-in[open] { transform: none; }
   .coupon-left, .coupon-right { padding: 28px 22px; }
   .coupon-right { padding-top: 0; }
 
-  .foot-nav { justify-content: flex-start; gap: 4px 24px; }
+  .foot-nav { justify-content: center; gap: 4px 24px; }
   .foot-bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .foot-legal { justify-content: center; gap: 0 16px; }
+  /* © on top, the two legal links stacked under it, all centred */
+  .foot-legal { flex-direction: column; align-items: center; gap: 0; }
   .foot-cta { display: none; }
   .socials { order: -1; }
   .footer { padding-bottom: 104px; }
