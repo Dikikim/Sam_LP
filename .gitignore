@@ -2,6 +2,7 @@
 # Photo/photos/ (pictures for "How learning works") is used by the site, so it stays in git.
 Photo/*
 !Photo/photos/
+!Photo/Feedbacks/
 
 .DS_Store
 Thumbs.db

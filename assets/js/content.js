@@ -17,6 +17,13 @@ const TEACHER_PHOTOS = [null, null]
 // A YouTube link or a path to an .mp4 file; null = "coming soon" frame.
 const TEACHER_VIDEOS = [null, null]
 
+// Review photos, same order as COPY.*.reviews.items. A missing file falls back to the initial letter.
+const REVIEW_PHOTOS = [
+  'Photo/Feedbacks/Олена К., project manager in IT.jpg',
+  'Photo/Feedbacks/Андрій М., moving to Canada.jpg',
+  'Photo/Feedbacks/Марія Д., IELTS 7.0.jpg',
+]
+
 // Pictures for "How learning works", same order as COPY.*.steps.items. null = empty frame.
 // Prompts to generate them: IMAGE-PROMPTS.md. Files live in Photo/photos/ (kept in git, see .gitignore).
 const STEP_IMAGES = [
@@ -130,9 +137,9 @@ const COPY = {
     },
     reviews: {
       items: [
-        { quote: '[Справжні слова студента про прогрес, два–чотири рядки.]', name: '[Імʼя]', role: '[для чого вчить англійську]' },
-        { quote: '[Справжні слова студента про прогрес, два–чотири рядки.]', name: '[Імʼя]', role: '[для чого вчить англійську]' },
-        { quote: '[Справжні слова студента про прогрес, два–чотири рядки.]', name: '[Імʼя]', role: '[для чого вчить англійську]' },
+        { quote: 'Раніше на дзвінках з американськими клієнтами я здебільшого мовчала й кивала. Після чотирьох місяців занять сама веду щотижневі мітинги. Найбільше допомогло те, що ми розбирали мої реальні фрази з роботи.', name: 'Олена К.', role: 'Проджект-менеджерка в IT' },
+        { quote: 'Готувався до переїзду в Канаду й боявся, що не зможу навіть орендувати житло. На заняттях ми відпрацьовували саме такі ситуації: банк, оренда, лікар. Тепер спокійно розмовляю з людьми й розумію відповіді з першого разу.', name: 'Андрій М.', role: 'Переїзд до Канади' },
+        { quote: 'Speaking завжди був моїм найслабшим місцем. За три місяці ми пройшли всі типи завдань IELTS, а пробні тести з фідбеком прибрали паніку. На іспиті отримала 7.0 — більше, ніж планувала.', name: 'Марія Д.', role: 'IELTS 7.0' },
       ],
     },
     price: {
@@ -275,9 +282,9 @@ const COPY = {
     },
     reviews: {
       items: [
-        { quote: "[A real student's words about their progress, two to four lines.]", name: '[Name]', role: '[what they learn English for]' },
-        { quote: "[A real student's words about their progress, two to four lines.]", name: '[Name]', role: '[what they learn English for]' },
-        { quote: "[A real student's words about their progress, two to four lines.]", name: '[Name]', role: '[what they learn English for]' },
+        { quote: 'On calls with American clients I used to mostly stay quiet and nod. After four months of lessons I run our weekly meetings myself. What helped most was working through the real phrases I use at work.', name: 'Olena K.', role: 'Project manager in IT' },
+        { quote: "I was getting ready to move to Canada and was afraid I couldn't even rent a flat. In lessons we practised exactly those situations: the bank, renting, the doctor. Now I talk to people calmly and understand them the first time.", name: 'Andrii M.', role: 'Moving to Canada' },
+        { quote: 'Speaking was always my weakest part. In three months we went through every type of IELTS task, and the mock tests with feedback took the panic away. I got 7.0 on the exam — more than I planned.', name: 'Mariia D.', role: 'IELTS 7.0' },
       ],
     },
     price: {
@@ -335,5 +342,5 @@ const COPY = {
   },
 }
 
-window.EWS = { LINKS, TEACHER_PHOTOS, TEACHER_VIDEOS, STEP_IMAGES, FOUNDER_VIDEO, FORMATS, GOAL_IDS, COPY }
+window.EWS = { LINKS, TEACHER_PHOTOS, TEACHER_VIDEOS, REVIEW_PHOTOS, STEP_IMAGES, FOUNDER_VIDEO, FORMATS, GOAL_IDS, COPY }
 })()

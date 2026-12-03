@@ -3,4 +3,6 @@ netlify.toml
 Photo/*
 !Photo/photos
 !Photo/photos/**
+!Photo/Feedbacks
+!Photo/Feedbacks/**
 .git

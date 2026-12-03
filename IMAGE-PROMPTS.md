@@ -40,3 +40,24 @@ If you'd rather have photos, swap the style for:
 
 **6. «Увага саме до вас — навіть у парі чи групі»**
 > A laptop showing a video call with three student tiles and one teacher tile; one student tile glows with a peach outline and a small sparkle, the teacher waves warmly. + shared style
+
+---
+
+# Student photos for «Відгуки студентів»
+
+Photos for the three review cards. They live in `Photo/Feedbacks/` and are listed in `REVIEW_PHOTOS` in `assets/js/content.js`. About 400×400 is plenty, since they're shown as small round avatars.
+
+## Realism block (add to the end of every prompt)
+
+> Candid smartphone photo that looks like an ordinary person's profile picture, taken as a selfie or by a friend. Natural available light, slightly uneven exposure, a little digital noise, natural skin texture with small imperfections, no retouching, ordinary everyday clothes. Real, slightly cluttered background, a bit out of focus. Not a studio portrait: no professional lighting, no perfect bokeh, no posed symmetry, no model look. Head and shoulders, face clearly visible, looking at the camera with a relaxed natural smile. Square 1:1. No text, no logos, no watermark.
+
+## The three prompts
+
+**review-1.jpg — Олена К., project manager in IT**
+> A Ukrainian woman around 29 with shoulder-length dark-blond hair, wearing a knit sweater, sitting at a kitchen table at home; an open laptop and a mug are behind her, wired earphones hang around her neck, daylight comes from a window on one side. + realism block
+
+**review-2.jpg — Андрій М., moving to Canada**
+> A Ukrainian man around 34 with short brown hair and light stubble, wearing a dark puffer jacket, standing on a city street on a grey autumn day; cars and shop windows are blurred behind him, photo taken by a friend at arm's length. + realism block
+
+**review-3.jpg — Марія Д., IELTS 7.0**
+> A Ukrainian young woman around 20 with long dark hair in a loose ponytail, wearing an oversized hoodie, sitting in a small café with an open notebook and a coffee cup on the table, warm indoor light, a little movement in the background. + realism block

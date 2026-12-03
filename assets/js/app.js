@@ -251,10 +251,13 @@
   }
 
   function renderReviews() {
-    $('review-list').innerHTML = t().reviews.items.map(function (r) {
+    var photos = D.REVIEW_PHOTOS || []
+    $('review-list').innerHTML = t().reviews.items.map(function (r, i) {
+      // the photo covers the initial letter; if the file is missing it removes itself and the letter shows
+      var img = photos[i] ? '<img src="' + esc(photos[i]) + '" alt="" loading="lazy" width="112" height="112" onerror="this.remove()">' : ''
       return '<figure class="rev">' + use('i-quote', 'rev-q') +
         '<blockquote>' + esc(r.quote) + '</blockquote>' +
-        '<figcaption><span class="rev-ava" aria-hidden="true">' + esc(r.name.replace(/[^\p{L}]/gu, '').charAt(0) || '•') + '</span>' +
+        '<figcaption><span class="rev-ava" aria-hidden="true">' + esc(r.name.replace(/[^\p{L}]/gu, '').charAt(0) || '•') + img + '</span>' +
         '<span><strong>' + esc(r.name) + '</strong><small>' + esc(r.role) + '</small></span></figcaption></figure>'
     }).join('')
   }
