@@ -146,9 +146,11 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .topbar.is-stuck .nav-right { gap: 0; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; min-height: 700px; }
-/* Two layers: .hero-blob clips the photo, the badges sit on top of it unclipped */
-.hero-shape { position: absolute; right: -6vw; top: 24px; width: min(46vw, 700px); aspect-ratio: 1; animation: shapeIn 1.1s var(--ease) both; }
+.hero { position: relative; }
+/* Text and photo side by side, centred together inside the page width */
+.hero-inner { display: flex; align-items: center; justify-content: center; gap: clamp(32px, 4vw, 72px); padding-top: 56px; padding-bottom: 24px; }
+/* Two layers: .hero-blob clips the photo, the badge sits on top of it unclipped */
+.hero-shape { position: relative; flex: 0 0 auto; width: min(36vw, 520px); aspect-ratio: 1; animation: shapeIn 1.1s var(--ease) both; }
 .hero-blob {
   position: absolute; inset: 0; border-radius: var(--bubble); background: var(--accent); overflow: hidden;
   animation: morph 12s ease-in-out 1.1s infinite;
@@ -164,9 +166,9 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 }
 .badge b { font-family: var(--font-head); font-size: 42px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--blue-ink); }
 .badge span { font-weight: 800; font-size: 15px; line-height: 1.2; max-width: 9em; }
-.hero-inner { position: relative; padding-top: 110px; }
-.hero-text { max-width: min(760px, 50vw); } /* wide enough that "АНГЛІЙСЬКОЮ" never splits */
-.hero h1 { margin: 0; font-size: var(--h1); overflow-wrap: break-word; }
+.hero-text { flex: 1 1 0; min-width: 0; max-width: 720px; container-type: inline-size; }
+/* min(..., 8.6cqi): the heading shrinks with its column, so the longest word ("АНГЛІЙСЬКОЮ") never splits */
+.hero h1 { margin: 0; font-size: var(--h1); font-size: min(var(--h1), 8.6cqi); overflow-wrap: break-word; }
 .hero h1 .hl { display: block; }
 .lead { margin: 32px 0 0; font-size: clamp(17px, 1.3vw, 20px); max-width: 30em; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px; margin-top: 40px; }
@@ -493,13 +495,16 @@ details.faq.reveal.is-in[open] { transform: none; }
   .topbar.is-stuck .nav-right { gap: 14px; }
   .topbar.is-stuck .nav-cta { display: none; }
 
-  .hero { min-height: 0; padding-bottom: 16px; display: flex; flex-direction: column-reverse; }
-  .hero-inner { padding-top: 32px; }
-  .hero-text { max-width: none; }
-  .lead { margin-top: 22px; }
-  .hero-actions { margin-top: 28px; }
-  .hero-shape { position: relative; right: auto; top: auto; width: 92vw; margin: 32px 0 0 14vw; }
-  .hero-person { left: 8%; }
+  /* phones: text first, then the photo, everything centred */
+  .hero { padding-bottom: 16px; }
+  .hero-inner { flex-direction: column; align-items: center; gap: 36px; padding-top: 32px; padding-bottom: 0; }
+  .hero-text { flex: none; width: 100%; max-width: none; text-align: center; }
+  .lead { margin: 22px auto 0; }
+  .hero-actions { margin-top: 28px; flex-direction: column; align-items: center; }
+  .cta-stack { align-items: center; }
+  .hero-note { padding-left: 0; }
+  .hero-shape { width: min(86vw, 520px); }
+  .hero-person { left: 13%; }
   .badge { left: 12%; top: 6%; }
 
   .marquee { margin-top: 24px; padding: 16px 0; }
@@ -509,6 +514,11 @@ details.faq.reveal.is-in[open] { transform: none; }
   .split > * { grid-column: auto !important; }
   .goal { padding: 88px 0 96px; }
   .goal-right { margin-top: 24px; }
+  /* heading, text, topic chips, trial button and "Вам точно сюди" label centred */
+  .goal-left { text-align: center; }
+  .goal-left .body { margin-left: auto; margin-right: auto; }
+  .goal-left .chips { justify-content: center; }
+  .goal-right .muted-light { text-align: center; }
 
   /* route: pieces stacked, shifted left/right; the line snakes down the free side */
   .route { margin-top: 44px; }
