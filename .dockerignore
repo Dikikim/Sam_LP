@@ -1,4 +1,6 @@
 fly.toml
 netlify.toml
-Photo
+Photo/*
+!Photo/photos
+!Photo/photos/**
 .git

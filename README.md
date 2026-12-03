@@ -18,11 +18,15 @@ Plain HTML, CSS and JavaScript: **no build step, nothing to install**.
 | Interactive parts (language, goals, steps, prices, form) | `assets/js/app.js` |
 | Photos | `assets/img/` (`sam.webp` + `sam.png` fallback) |
 | Teacher photos | `TEACHER_PHOTOS` in `assets/js/content.js` (put files in `assets/img/photos/`; `null` = empty frame) |
+| "How learning works" pictures | files in `Photo/photos/`, listed in `STEP_IMAGES` in `assets/js/content.js` (prompts: `IMAGE-PROMPTS.md`) |
+| Founder video | `FOUNDER_VIDEO` in `assets/js/content.js` (YouTube link or `.mp4` path) |
+| Teacher videos and longer bios (shown when a card is clicked) | `TEACHER_VIDEOS` and `teachers.items[].about` in `assets/js/content.js` |
+| Offer agreement, privacy policy | `offer.html`, `privacy.html` |
 | Achievements, teachers, reviews | `achievements`, `teachers`, `reviews` in `assets/js/content.js` |
 
 ## Colours and fonts
 
-- Main colour peach (`--accent`), accent mint (`--mint`), second accent `--butter`, set at the top of `styles.css`.
+- Main colour peach (`--accent`), accent light blue (`--blue`), lemon (`--lemon`) only for the "most popular" package, set at the top of `styles.css`.
 - Two font variants: **A** Unbounded + Manrope (default, like SpeakEasy) and **B** Oswald + Open Sans (like SkorykEd).
   Open the page with `?font=b` to see B. To make B the default, change `var v = 'a'` to `'b'` in the `<head>` script of `index.html`.
 
