@@ -165,7 +165,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .badge b { font-family: var(--font-head); font-size: 42px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--blue-ink); }
 .badge span { font-weight: 800; font-size: 15px; line-height: 1.2; max-width: 9em; }
 .hero-inner { position: relative; padding-top: 110px; }
-.hero-text { max-width: min(640px, 46vw); }
+.hero-text { max-width: min(760px, 50vw); } /* wide enough that "АНГЛІЙСЬКОЮ" never splits */
 .hero h1 { margin: 0; font-size: var(--h1); overflow-wrap: break-word; }
 .hero h1 .hl { display: block; }
 .lead { margin: 32px 0 0; font-size: clamp(17px, 1.3vw, 20px); max-width: 30em; color: var(--muted); }
