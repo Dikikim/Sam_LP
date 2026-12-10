@@ -8,7 +8,7 @@
   // Lesson formats and packages live in content.js, in the same order as the booking form options
   var FORMATS = D.FORMATS
 
-  var state = { lang: initialLang(), goal: 'work', fmt: 'solo', teacher: -1 }
+  var state = { lang: initialLang(), goal: 'work', fmt: 'solo', teacher: -1, founders: [] }
 
   function $(id) { return document.getElementById(id) }
   function t() { return COPY[state.lang] }
@@ -27,6 +27,21 @@
   function rich(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') }
   function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴' }
   var ARROW = ' <span class="arr" aria-hidden="true">→</span>'
+  var GIFT = '<span class="emo" aria-hidden="true">🎁</span>'
+  var PLUS = '<span class="plus" aria-hidden="true"><span></span><span class="v"></span></span>'
+
+  // Photo from content.js: { src, webp?, w, h, pos?, cutout? }
+  function photoHtml(ph, alt, cls, lazy) {
+    var img = '<img src="' + esc(ph.src) + '" alt="' + esc(alt) + '" width="' + (ph.w || 800) + '" height="' + (ph.h || 1000) + '"' +
+      (lazy ? ' loading="lazy"' : '') + (ph.pos ? ' style="object-position:' + esc(ph.pos) + '"' : '') + '>'
+    return '<picture class="' + cls + (ph.cutout ? ' is-cutout' : '') + '">' +
+      (ph.webp ? '<source srcset="' + esc(ph.webp) + '" type="image/webp">' : '') + img + '</picture>'
+  }
+  function factList(items, cls) {
+    return '<ul class="' + cls + '">' + items.map(function (x) {
+      return '<li>' + use('i-spark', 'spark') + '<span>' + rich(x) + '</span></li>'
+    }).join('') + '</ul>'
+  }
 
   function initialLang() {
     try {
@@ -169,23 +184,27 @@
       : '<video src="' + esc(src) + '" title="' + esc(title) + '" controls preload="metadata" playsinline></video>'
   }
 
-  // Founder video under the name
-  function renderFounderVideo(f) {
-    var box = $('f-video'), src = D.FOUNDER_VIDEO
-    if (src && box.getAttribute('data-src') === src) return // keep a playing video when the language switches
-    box.setAttribute('data-src', src || '')
-    box.innerHTML = videoHtml(src, f.videoTitle, f.videoSoon)
-  }
-
-  function renderFounder() {
-    var f = t().founder
-    renderFounderVideo(f)
-    $('f-intro').innerHTML = rich(f.intro)
-    $('f-facts').innerHTML = f.facts.map(function (x) {
-      return '<li>' + use('i-spark', 'spark') + '<span>' + rich(x) + '</span></li>'
-    }).join('')
-    $('f-stats').innerHTML = f.stats.map(function (s) {
-      return '<li><b><span>' + esc(s.num) + '</span></b><span>' + esc(s.text) + '</span></li>'
+  // Founders: photo pinned on a paper sheet (name + role on its bottom edge), the quote right under it,
+  // "about me" facts, then "Детальніше" unfolds the full bio inside the same column.
+  function renderFounders() {
+    var c = t().founders
+    var photos = D.FOUNDER_PHOTOS || []
+    $('founder-list').innerHTML = c.items.map(function (f, i) {
+      var ph = photos[i]
+      var open = !!state.founders[i]
+      var pic = ph ? photoHtml(ph, f.name + ' — ' + f.role, 'f-photo', true) : '<div class="f-photo is-empty">' + use('i-user') + '</div>'
+      return '<article class="founder">' +
+        '<div class="founder-media"><span class="f-mat" aria-hidden="true"></span>' +
+        '<figure class="f-paper"><svg class="f-clip" aria-hidden="true"><use href="#i-clip"/></svg>' + pic +
+        '<figcaption class="f-cap"><h3 class="f-name">' + esc(f.name) + '</h3><span class="f-role">' + esc(f.role) + '</span></figcaption></figure></div>' +
+        '<blockquote class="f-quote">' + use('i-quote', 'f-q') + '<p>' + esc(f.quote) + '</p></blockquote>' +
+        '<p class="f-label">' + use('i-spark', 'spark') + '<span>' + esc(c.label) + '</span></p>' +
+        factList(f.facts, 'f-facts') +
+        '<button type="button" class="more-btn" data-founder="' + i + '" aria-expanded="' + open + '" aria-controls="fnd-' + i + '">' +
+        '<span class="more-label">' + esc(open ? c.less : c.more) + '</span>' + PLUS + '</button>' +
+        '<div class="f-more" id="fnd-' + i + '"' + (open ? '' : ' hidden') + '>' +
+        f.about.map(function (p) { return '<p>' + rich(p) + '</p>' }).join('') + '</div>' +
+        '</article>'
     }).join('')
   }
 
@@ -194,25 +213,22 @@
     var c = t().teachers
     var videos = D.TEACHER_VIDEOS || []
     $('teacher-list').innerHTML = c.items.map(function (tc, i) {
-      var photo = D.TEACHER_PHOTOS[i]
+      var photo = (D.TEACHER_PHOTOS || [])[i]
       var open = i === state.teacher
-      var pic = photo
-        ? '<img src="' + esc(photo) + '" alt="' + esc(tc.name) + '" loading="lazy" width="400" height="400">'
-        : use('i-user')
+      var pic = photo ? photoHtml(photo, tc.name, 't-pic', true) : use('i-user')
       // the panel is only filled while open, so closed cards load no video
       var panel = open
         ? '<div class="video-box">' + videoHtml(videos[i], c.videoTitle + ': ' + tc.name, c.videoSoon) + '</div>' +
           '<div class="t-about">' + (tc.about || []).map(function (p) { return '<p>' + rich(p) + '</p>' }).join('') +
-          '<a class="btn btn-sm" href="#book">' + esc(c.cta) + ARROW + '</a></div>'
+          '<a class="btn btn-sm" href="#book">' + GIFT + esc(c.cta) + ARROW + '</a></div>'
         : ''
       return '<article class="teacher' + (open ? ' is-open' : '') + '">' +
         '<div class="teacher-card" data-teacher="' + i + '">' +
         '<div class="teacher-photo' + (photo ? '' : ' is-empty') + '">' + pic + '</div>' +
         '<div class="teacher-body"><h3>' + esc(tc.name) + '</h3><p class="teacher-role">' + esc(tc.role) + '</p>' +
-        '<p class="teacher-text">' + esc(tc.text) + '</p>' +
-        '<ul class="tags">' + tc.tags.map(function (g) { return '<li>' + esc(g) + '</li>' }).join('') + '</ul>' +
+        factList(tc.facts || [], 't-facts') +
         '<button type="button" class="teacher-more" data-teacher="' + i + '" aria-expanded="' + open + '" aria-controls="tch-' + i + '">' +
-        esc(open ? c.less : c.more) + '<span class="plus" aria-hidden="true"><span></span><span class="v"></span></span></button>' +
+        esc(open ? c.less : c.more) + PLUS + '</button>' +
         '</div></div>' +
         '<div class="teacher-panel" id="tch-' + i + '"' + (open ? '' : ' hidden') + '>' + panel + '</div></article>'
     }).join('')
@@ -255,10 +271,11 @@
     $('review-list').innerHTML = t().reviews.items.map(function (r, i) {
       // the photo covers the initial letter; if the file is missing it removes itself and the letter shows
       var img = photos[i] ? '<img src="' + esc(photos[i]) + '" alt="" loading="lazy" width="112" height="112" onerror="this.remove()">' : ''
+      // \n in the quote starts a new paragraph
       return '<figure class="rev">' + use('i-quote', 'rev-q') +
-        '<blockquote>' + esc(r.quote) + '</blockquote>' +
+        '<blockquote>' + r.quote.split('\n').map(function (p) { return '<p>' + esc(p) + '</p>' }).join('') + '</blockquote>' +
         '<figcaption><span class="rev-ava" aria-hidden="true">' + esc(r.name.replace(/[^\p{L}]/gu, '').charAt(0) || '•') + img + '</span>' +
-        '<span><strong>' + esc(r.name) + '</strong><small>' + esc(r.role) + '</small></span></figcaption></figure>'
+        '<span><strong>' + esc(r.name) + '</strong>' + (r.role ? '<small>' + esc(r.role) + '</small>' : '') + '</span></figcaption></figure>'
     }).join('')
   }
 
@@ -272,7 +289,7 @@
     }).join('')
     $('fmt-lines').innerHTML = p.lines[fmt.id].map(function (ln) { return '<li>' + esc(ln) + '</li>' }).join('')
 
-    // Compact package cards: lemon = most popular, peach = best value, the rest light blue
+    // Compact package cards: yellow = most popular, orange = best value (+ fmt.orange), the rest light blue
     var packs = fmt.packs, n = packs.length, base = packs[0][1]
     var box = $('pkgs')
     box.style.setProperty('--n', n)
@@ -282,7 +299,8 @@
       var save = (base - per) * count
       var pct = Math.round(save / (base * count) * 100)
       var tag = count === fmt.max ? 'max' : count === fmt.popular ? 'popular' : ''
-      return '<div class="pkg' + (tag ? ' pkg-' + tag : '') + '">' +
+      var tone = tag ? ' pkg-' + tag : (fmt.orange || []).indexOf(count) > -1 ? ' pkg-orange' : ''
+      return '<div class="pkg' + tone + '">' +
         (tag ? '<p class="pkg-tag">' + esc(p[tag]) + '</p>' : '') +
         '<div class="pkg-info"><p class="pkg-count">' + esc(p.lessons(count)) + '</p>' +
         '<p class="price">' + money(count * per) + '</p>' +
@@ -314,7 +332,7 @@
     renderGoalChips()
     renderFits()
     renderSteps()
-    renderFounder()
+    renderFounders()
     renderTeachers()
     renderReviews()
     renderPricing()
@@ -343,7 +361,7 @@
   document.addEventListener('click', function (e) {
     // A click anywhere outside the unfolded teacher (or on a link inside it) folds it back
     if (state.teacher !== -1 && (!e.target.closest('.teacher.is-open, [data-teacher]') || e.target.closest('.teacher-panel a'))) foldTeacher()
-    var el = e.target.closest('[data-lang],[data-goal],[data-fmt],[data-pick],[data-teacher]')
+    var el = e.target.closest('[data-lang],[data-goal],[data-fmt],[data-pick],[data-teacher],[data-founder]')
     if (!el) return
     if (el.hasAttribute('data-lang')) {
       var lang = el.getAttribute('data-lang')
@@ -370,6 +388,13 @@
         var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
         if (state.teacher === ti) more.closest('.teacher').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' })
       }
+    } else if (el.hasAttribute('data-founder')) {
+      // Founder "Детальніше": unfold / fold the full bio in place
+      var fi = Number(el.getAttribute('data-founder'))
+      var fOpen = state.founders[fi] = !state.founders[fi]
+      $('fnd-' + fi).hidden = !fOpen
+      el.setAttribute('aria-expanded', String(fOpen))
+      el.querySelector('.more-label').textContent = fOpen ? t().founders.less : t().founders.more
     } else if (el.hasAttribute('data-pick')) {
       // Carry the chosen package and format into the booking form
       var idx = FORMATS.map(function (f) { return f.id }).indexOf(state.fmt)
