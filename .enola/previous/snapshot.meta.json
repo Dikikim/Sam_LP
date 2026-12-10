@@ -1,8 +1,8 @@
 {
   "repo_path": "D:\\LH page",
   "repo_label": "sam_lp",
-  "generated_at": "2026-10-25T16:07:12Z",
-  "duration": "3.3083062s",
+  "generated_at": "2026-12-06T14:52:41Z",
+  "duration": "546.8919ms",
   "extractors": [
     "mdintent"
   ],
@@ -35,99 +35,24 @@
   ],
   "file_hashes": [
     {
-      "path": "assets/js/content.js",
-      "hash": "5535a016915a8daffc455e8d4c106addbecab871d30a20d492f3319c413f2098",
-      "mod_time": "2026-10-25T16:05:01Z"
-    },
-    {
       "path": "fly.toml",
       "hash": "80c532433979a42added9ec3a047da6b981296ccdbc7b1017d4891e6ce40c964",
       "mod_time": "2026-10-15T16:29:35Z"
     },
     {
-      "path": "index.html",
-      "hash": "5367d1dba9fb68724d21f89f3f603b44f716d37701e6a85e6d8cc884cd787834",
-      "mod_time": "2026-10-25T15:52:56Z"
+      "path": ".gitignore",
+      "hash": "603d087d1669f25e7e0c2f69d00ed987e25f53ec347a4d4cd8d2b30cf7486ada",
+      "mod_time": "2026-12-03T10:40:17Z"
     },
     {
-      "path": "Photo/Sam.png",
-      "hash": "a6e3486527c44972c8b1d2df433c6bcb097b41b4145be193341db80a0bf16d08",
-      "mod_time": "2026-10-16T14:52:29Z"
+      "path": "Photo/Feedbacks/Андрій М., moving to Canada.jpg",
+      "hash": "83a04b342063aad0bd2e57f2f539fe35dd9d72fda96cc16566dfe2a1a3864d08",
+      "mod_time": "2026-12-03T10:36:40Z"
     },
     {
       "path": "assets/css/styles.css",
-      "hash": "252bd305f32db0aeec56d5ba61240f66d0f626246099666c53ccaafbf13397d9",
-      "mod_time": "2026-10-25T16:06:05Z"
-    },
-    {
-      "path": "assets/img/color palette/photo_2026-10-25_17-24-05.jpg",
-      "hash": "f1ecdd25606e6f28bcd8d1ca7ea41e7c6c19c997e1d870ea15960b9f748ecb34",
-      "mod_time": "2026-10-25T15:24:05Z"
-    },
-    {
-      "path": "assets/img/color palette/photo_2026-10-25_17-24-10.jpg",
-      "hash": "89391bdc7c0cd8ead123d65c393659d4d88451b81581462463006368569be45b",
-      "mod_time": "2026-10-25T15:24:11Z"
-    },
-    {
-      "path": "assets/img/color palette/photo_2026-10-25_17-24-14.jpg",
-      "hash": "8153c08f693a53599f162885ada0f0162a600af79c2c43e67efe8dfd17ba1af5",
-      "mod_time": "2026-10-25T15:24:14Z"
-    },
-    {
-      "path": "assets/img/favicon.svg",
-      "hash": "d148d79ccd15c2c709dc864f5c36370b53f23d04b8b0af7236d15b3a9498cd03",
-      "mod_time": "2026-10-16T14:59:17Z"
-    },
-    {
-      "path": "assets/img/sam.webp",
-      "hash": "fd1617fc340414ef974df292fa00ceb4934509d03a09d0ca4b44045058509948",
-      "mod_time": "2026-10-16T14:59:15Z"
-    },
-    {
-      "path": ".claudeignore",
-      "hash": "d2b3ff6495078f7e73a70f71d2909bec7b6ee6571229443e52a2be7f94c79043",
-      "mod_time": "2026-10-25T16:04:09Z"
-    },
-    {
-      "path": "assets/img/color palette/photo_2026-10-25_17-24-16.jpg",
-      "hash": "9d108156cf748c591ca9391b077f0ef7eb093f131f0a29fcfaec00cc7d88ed2b",
-      "mod_time": "2026-10-25T15:24:16Z"
-    },
-    {
-      "path": "assets/js/app.js",
-      "hash": "3357f600b0c3cc93298b075b3e104b6f0838842f286b590f536b4a3387280a81",
-      "mod_time": "2026-10-25T16:05:12Z"
-    },
-    {
-      "path": ".claude/CLAUDE.md",
-      "hash": "5e847f7b2203b0e056bb0e2d374063bd82ac50c67dba1f851b28b61f76b47aa4",
-      "mod_time": "2026-10-25T16:04:09Z"
-    },
-    {
-      "path": ".dockerignore",
-      "hash": "c89f0d63f84aba2d3f310ec9d9eeff0ec0b2575a8a52b2b5f7295614e7841e3d",
-      "mod_time": "2026-10-16T15:01:35Z"
-    },
-    {
-      "path": "Dockerfile",
-      "hash": "689655a6c30f9d439dc02abfb11de4d0180c673431be739442832bdec47bc6c2",
-      "mod_time": "2026-10-16T15:01:35Z"
-    },
-    {
-      "path": "README.md",
-      "hash": "795fac0c32078309e56bf16328edafef874a72a39672ee7f0ca2dd33b72c4c90",
-      "mod_time": "2026-10-25T15:56:01Z"
-    },
-    {
-      "path": "assets/img/color palette/photo_2026-10-25_17-24-02.jpg",
-      "hash": "669a5831a2d7d4df98a0340104a21cc4b0eceac8868c6c89fdbe87d19d1f3a97",
-      "mod_time": "2026-10-25T15:24:03Z"
-    },
-    {
-      "path": "assets/img/color palette/photo_2026-10-25_17-24-08.jpg",
-      "hash": "364eee273423e4ef8880cffc500f2866955ba0081a871b1d05b2c4f36deaadfd",
-      "mod_time": "2026-10-25T15:24:08Z"
+      "hash": "11cb87bbe25d47c890fb724d3dd9bb1c1c97706aea333b35d2c65e31f36e2db3",
+      "mod_time": "2026-12-06T14:52:10Z"
     },
     {
       "path": "assets/img/color palette/photo_2026-10-25_17-24-12.jpg",
@@ -135,19 +60,149 @@
       "mod_time": "2026-10-25T15:24:12Z"
     },
     {
+      "path": "assets/js/app.js",
+      "hash": "21b2dfee97ffeb6a388aef5a8736bd8479e3ff7b863292737228bc0ec5424e98",
+      "mod_time": "2026-12-06T14:49:43Z"
+    },
+    {
       "path": "netlify.toml",
       "hash": "d1600ccb646483c256cabc32d187363b02166acada945e5cfe595b1832b4fe0d",
       "mod_time": "2026-10-16T15:01:34Z"
     },
     {
-      "path": ".claude/settings.json",
-      "hash": "d35805c8b210c3bd96a648ee3bf73f4c95c9da37a2152a81322d54a86a86914f",
+      "path": "Dockerfile",
+      "hash": "77c15c46f6bc9111fe83455dd8a6eff7b906097e5c8f2aa27d9cb23e5f455a45",
+      "mod_time": "2026-12-03T10:40:29Z"
+    },
+    {
+      "path": "Photo/Feedbacks/Марія Д., IELTS 7.0.jpg",
+      "hash": "d4a34ecb3804831ff2e40ba1f1996d71fecd6ffd6263d710c4f25133bdb0d12a",
+      "mod_time": "2026-12-03T10:37:30Z"
+    },
+    {
+      "path": "Photo/photos/Регулярно перевіряємо ваш прогрес.jpg",
+      "hash": "7ceaa7be8a7778d6195dc73b3fcb78cc6d31f2450842e61554cea6df5b33b88f",
+      "mod_time": "2026-12-03T08:39:57Z"
+    },
+    {
+      "path": ".claudeignore",
+      "hash": "d2b3ff6495078f7e73a70f71d2909bec7b6ee6571229443e52a2be7f94c79043",
       "mod_time": "2026-10-25T16:04:09Z"
     },
     {
-      "path": ".gitignore",
-      "hash": "b46c54bf75d79196030be3a2982b6aad3676cf5c68916f0f5f3b3f88aa1a140f",
-      "mod_time": "2026-10-16T15:01:35Z"
+      "path": ".dockerignore",
+      "hash": "63d4599fc78918b95c9cc95e3a4816baa20b0a3621d775516625a345b1a2db85",
+      "mod_time": "2026-12-03T10:40:23Z"
+    },
+    {
+      "path": "Photo/Sam.png",
+      "hash": "a6e3486527c44972c8b1d2df433c6bcb097b41b4145be193341db80a0bf16d08",
+      "mod_time": "2026-10-16T14:52:29Z"
+    },
+    {
+      "path": "Photo/photos/Окремо опрацьовуємо те, що дається вам найважче.jpg",
+      "hash": "4943663efc2019ac8999b0dd14439a72545eb1f7725fec5ebfb7eff25b4de8e0",
+      "mod_time": "2026-12-03T08:42:11Z"
+    },
+    {
+      "path": "Photo/photos/Увага саме до вас — навіть у парі чи групі.jpg",
+      "hash": "d396fb98d3aaa953092eac10d720d0cc7452aa47efe560dc6dc93dfc63b6bb11",
+      "mod_time": "2026-12-03T08:44:04Z"
+    },
+    {
+      "path": "assets/img/color palette/photo_2026-10-25_17-24-05.jpg",
+      "hash": "f1ecdd25606e6f28bcd8d1ca7ea41e7c6c19c997e1d870ea15960b9f748ecb34",
+      "mod_time": "2026-10-25T15:24:05Z"
+    },
+    {
+      "path": "assets/img/color palette/photo_2026-10-25_17-24-14.jpg",
+      "hash": "8153c08f693a53599f162885ada0f0162a600af79c2c43e67efe8dfd17ba1af5",
+      "mod_time": "2026-10-25T15:24:14Z"
+    },
+    {
+      "path": ".claude/CLAUDE.md",
+      "hash": "5e847f7b2203b0e056bb0e2d374063bd82ac50c67dba1f851b28b61f76b47aa4",
+      "mod_time": "2026-10-25T16:04:09Z"
+    },
+    {
+      "path": "Photo/photos/Вчимо лексику й граматику, потрібні саме вам.jpg",
+      "hash": "143217e136e486cf3248480c52f1e9d6b0817ec4e711a3022600263739a92b57",
+      "mod_time": "2026-12-03T08:06:15Z"
+    },
+    {
+      "path": "README.md",
+      "hash": "08547344a5652e7222baf330ffed804132679518b8b6db0225386bae3d3450e5",
+      "mod_time": "2026-12-03T08:59:50Z"
+    },
+    {
+      "path": "offer.html",
+      "hash": "c142199f6a6dd2e799a7a176d57b64bd163f7eaa6d492d2044c1e6e58f37f591",
+      "mod_time": "2026-12-03T07:56:20Z"
+    },
+    {
+      "path": "Photo/Feedbacks/Олена К., project manager in IT.jpg",
+      "hash": "4048d1cb3bf66939cc5d593eb1eef6ed11f0a49ea8619c3121bff3752f9f8431",
+      "mod_time": "2026-12-03T10:35:38Z"
+    },
+    {
+      "path": "Photo/Prices/photo_2026-11-19_21-28-20.jpg",
+      "hash": "25d5066fe3ae4319f1ed043e2672268bb3f86dbc0ce396e17177808cdcafb174",
+      "mod_time": "2026-11-19T19:28:20Z"
+    },
+    {
+      "path": "assets/img/color palette/photo_2026-10-25_17-24-16.jpg",
+      "hash": "9d108156cf748c591ca9391b077f0ef7eb093f131f0a29fcfaec00cc7d88ed2b",
+      "mod_time": "2026-10-25T15:24:16Z"
+    },
+    {
+      "path": "privacy.html",
+      "hash": "6a2c6a9fdb2843b11fe5db2b1ddb5d89e1ede15abfb6b9373c4b946211b32b1a",
+      "mod_time": "2026-12-03T07:56:24Z"
+    },
+    {
+      "path": "IMAGE-PROMPTS.md",
+      "hash": "a994492fa2699644374a0ad66598ba5deeaa90142e65b75361186059a71053c8",
+      "mod_time": "2026-12-03T10:40:12Z"
+    },
+    {
+      "path": "Photo/photos/Складаємо план під вашу мету та рівень.jpg",
+      "hash": "4fb2d3615c4bafdd7e73b50ce75fdc9cbbac3ea3f5f9667ab22350d184a83626",
+      "mod_time": "2026-12-03T08:03:34Z"
+    },
+    {
+      "path": "assets/img/color palette/photo_2026-10-25_17-24-02.jpg",
+      "hash": "669a5831a2d7d4df98a0340104a21cc4b0eceac8868c6c89fdbe87d19d1f3a97",
+      "mod_time": "2026-10-25T15:24:03Z"
+    },
+    {
+      "path": "assets/js/content.js",
+      "hash": "5c5482fc0467ba913d73b47acce7ad03d19debcc42be6537b527a0db01430ea7",
+      "mod_time": "2026-12-03T10:40:07Z"
+    },
+    {
+      "path": "docs/Договір публічної оферти.docx",
+      "hash": "949ab8cef83ee0b03a4e5e8182b17169be73e16b3d051d3ac42f11be6bde8758",
+      "mod_time": "2026-12-03T07:28:34Z"
+    },
+    {
+      "path": "Photo/Prices/photo_2026-11-19_21-28-16.jpg",
+      "hash": "619806015f38c924afb1f1b7fbdb8a08df7564bb19c177f1d54d2d509cb17049",
+      "mod_time": "2026-11-19T19:28:16Z"
+    },
+    {
+      "path": "Photo/Prices/photo_2026-11-19_21-28-18.jpg",
+      "hash": "9a9bfdc36da785c78ce655a5f3a7126519b1a630ed56d585bbe676fefeb1b72d",
+      "mod_time": "2026-11-19T19:28:18Z"
+    },
+    {
+      "path": "Photo/Prices/photo_2026-11-19_21-28-22.jpg",
+      "hash": "11f09612611d40c41a59ecb012d4e9f35e84dcf305d5f25b38ffdc74e7d71720",
+      "mod_time": "2026-11-19T19:28:22Z"
+    },
+    {
+      "path": "assets/img/favicon.svg",
+      "hash": "d148d79ccd15c2c709dc864f5c36370b53f23d04b8b0af7236d15b3a9498cd03",
+      "mod_time": "2026-10-16T14:59:17Z"
     },
     {
       "path": "assets/img/og.jpg",
@@ -158,23 +213,58 @@
       "path": "assets/img/sam.png",
       "hash": "4c1d9dba362c66dc70bf3f39cb32a079288ad31c51421f2aea5e37394214c906",
       "mod_time": "2026-10-16T14:59:16Z"
+    },
+    {
+      "path": "index.html",
+      "hash": "ae75841b64fc33708d753edc9f7dee3a4e0777fe9d03f84f2bffc959cc0e6802",
+      "mod_time": "2026-12-06T14:52:14Z"
+    },
+    {
+      "path": ".claude/settings.json",
+      "hash": "d35805c8b210c3bd96a648ee3bf73f4c95c9da37a2152a81322d54a86a86914f",
+      "mod_time": "2026-10-25T16:04:09Z"
+    },
+    {
+      "path": "Photo/photos/Розбираємо ваше домашнє завдання та помилки.jpg",
+      "hash": "0b5cc9fff80afefd9f2c6786cb6c6d3e98b6adf4ff1fe9c8a99fe3523c555a7e",
+      "mod_time": "2026-12-03T08:38:38Z"
+    },
+    {
+      "path": "assets/img/color palette/photo_2026-10-25_17-24-08.jpg",
+      "hash": "364eee273423e4ef8880cffc500f2866955ba0081a871b1d05b2c4f36deaadfd",
+      "mod_time": "2026-10-25T15:24:08Z"
+    },
+    {
+      "path": "assets/img/color palette/photo_2026-10-25_17-24-10.jpg",
+      "hash": "89391bdc7c0cd8ead123d65c393659d4d88451b81581462463006368569be45b",
+      "mod_time": "2026-10-25T15:24:11Z"
+    },
+    {
+      "path": "assets/img/sam.webp",
+      "hash": "fd1617fc340414ef974df292fa00ceb4934509d03a09d0ca4b44045058509948",
+      "mod_time": "2026-10-16T14:59:15Z"
+    },
+    {
+      "path": "docs/ПОЛІТИКА_КОНФІДЕНЦІЙНОСТІ_@dmytro_english.docx",
+      "hash": "d51dbe493cb40e0d108d8d31709c83b594f5797c8207cb856824ca7cb01626d3",
+      "mod_time": "2026-12-03T07:28:34Z"
     }
   ],
-  "fact_count": 12,
+  "fact_count": 20,
   "insight_count": 1,
   "enola_version": "0.4.21",
-  "snapshot_id": "sha256:14ab05884ca59e0cbb1d1dbf0a876334c50e32e73b5bd8075dad4f0b3630d066",
+  "snapshot_id": "sha256:790623fcaa48e2144e8849b5da7e3e324e7bfe03219dbc1e7f7227a4cc139cc5",
   "git": {
     "ref": "redesign-pastel",
-    "commit": "98a33ed2dbc59e9cdcf4f9684fc52ca4f2baf1af",
+    "commit": "e2daf54415fb90abf79cab1dfa7dd0cca7f9e318",
     "dirty": true,
     "remote": "github.com/dikikim/sam_lp"
   },
   "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
   "extractor_version": "v270",
-  "files_seen": 25,
-  "files_parsed": 2,
-  "source_bytes": 20009,
+  "files_seen": 43,
+  "files_parsed": 3,
+  "source_bytes": 25628,
   "dirs_skipped": 1,
   "skipped_sample": [
     ".git/ (glob: **/.git/**)"
@@ -186,38 +276,39 @@
     "coverage_gaps": 0,
     "unresolved_edges": 0,
     "extractors_reporting": 1,
-    "extraction_unresolved": 16
+    "extraction_unresolved": 17
   },
   "census": {
-    "files_walked": 25,
-    "parsed": 2,
+    "files_walked": 43,
+    "parsed": 3,
     "excluded_by_ignore": 0,
-    "excluded_by_kind": 20,
+    "excluded_by_kind": 35,
     "excluded_kinds": {
       "(no extension)": 1,
       ".claudeignore": 1,
       ".css": 1,
       ".dockerignore": 1,
+      ".docx": 2,
       ".gitignore": 1,
-      ".jpg": 8,
+      ".jpg": 21,
       ".json": 1,
       ".png": 2,
       ".svg": 1,
       ".toml": 2,
       ".webp": 1
     },
-    "skipped_with_cause": 3,
+    "skipped_with_cause": 5,
     "top_skip_causes": [
       {
         "cause": "claimed by typescript, which did not run this snapshot",
-        "count": 3
+        "count": 5
       }
     ]
   },
   "output_hashes": {
-    "facts.jsonl": "sha256:7d1fc131068db5479912983235733f8f2c389aa9b4934844c36ce920e048d0e0",
-    "insights.json": "sha256:efb3b3dd53b5af10b016afec94fa548ad067c5073d1bc59e882f8971297abcbe",
-    "llm_context.md": "sha256:0f84416ceaae5a5af924817a84f85c7d471d07d118aebfb4f5e710047078300f"
+    "facts.jsonl": "sha256:b2a9adf976ee8e5b5f31d5683d260f3f2a75457a75891d4a8a90d98833a8cce2",
+    "insights.json": "sha256:462a0c24b271f0d069b4e15282cd031ac4badab1989d4a79ef672ee4c05ef74c",
+    "llm_context.md": "sha256:e42a1a05fd1700b31f28120fb29a1edc447aeb67cf7a59bc30e4edc6b1ee31fb"
   },
   "unseen": {
     "files_excluded_by_ignore": 0,

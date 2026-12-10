@@ -21,7 +21,7 @@ const FOUNDER_PHOTOS = [
 // Web copies live in assets/img/ (Photo/ holds the originals and is not in git).
 const TEACHER_PHOTOS = [
   { src: 'assets/img/anna.jpg', w: 1094, h: 1200, pos: '50% 30%' },
-  { src: 'assets/img/liza.jpg', w: 900, h: 1200, pos: '50% 22%' },
+  { src: 'assets/img/liza.jpg', w: 900, h: 1200, pos: '50% 10%' },
 ]
 
 // Teacher videos, shown when a teacher card is unfolded. Same order as TEACHER_PHOTOS.
@@ -380,7 +380,7 @@ const COPY = {
       phone: 'Phone',
       format: 'Lesson format',
       options: ['One-to-one', 'Pair lessons', 'Business / IT', 'Exams'],
-      submit: 'Book my free trial',
+      submit: 'Book a free trial lesson',
       thanks: "Thank you! We'll write to you within a day.",
       error: "Couldn't send the form. Message us on Telegram and we'll reply quickly.",
       orTelegram: 'Or message us on Telegram right away',

@@ -1,14 +1,14 @@
 {
-  "snapshot_id": "sha256:14ab05884ca59e0cbb1d1dbf0a876334c50e32e73b5bd8075dad4f0b3630d066",
+  "snapshot_id": "sha256:790623fcaa48e2144e8849b5da7e3e324e7bfe03219dbc1e7f7227a4cc139cc5",
   "format_version": 1,
   "enola_version": "0.4.21",
   "extractor_version": "v270",
-  "generated_at": "2026-10-25T16:07:12Z",
-  "duration": "3.3083062s",
+  "generated_at": "2026-12-06T14:52:41Z",
+  "duration": "546.8919ms",
   "repo_path": "D:\\LH page",
   "git": {
     "ref": "redesign-pastel",
-    "commit": "98a33ed2dbc59e9cdcf4f9684fc52ca4f2baf1af",
+    "commit": "e2daf54415fb90abf79cab1dfa7dd0cca7f9e318",
     "dirty": true,
     "remote": "github.com/dikikim/sam_lp"
   },
@@ -45,15 +45,15 @@
   "config_hash": "sha256:73d78ea79f51e19979d4c7d00bd9463ae684ebcb909116abad86675323c32c05",
   "ignore_glob_hash": "sha256:7523cc6397a498e151125a682d28fbf6df20c6f51f6dfaf18fd8f5239a20d2d8",
   "output_hashes": {
-    "facts.jsonl": "sha256:7d1fc131068db5479912983235733f8f2c389aa9b4934844c36ce920e048d0e0",
-    "insights.json": "sha256:efb3b3dd53b5af10b016afec94fa548ad067c5073d1bc59e882f8971297abcbe",
-    "llm_context.md": "sha256:0f84416ceaae5a5af924817a84f85c7d471d07d118aebfb4f5e710047078300f"
+    "facts.jsonl": "sha256:b2a9adf976ee8e5b5f31d5683d260f3f2a75457a75891d4a8a90d98833a8cce2",
+    "insights.json": "sha256:462a0c24b271f0d069b4e15282cd031ac4badab1989d4a79ef672ee4c05ef74c",
+    "llm_context.md": "sha256:e42a1a05fd1700b31f28120fb29a1edc447aeb67cf7a59bc30e4edc6b1ee31fb"
   },
-  "fact_count": 12,
+  "fact_count": 20,
   "insight_count": 1,
   "quality": {
-    "files_seen": 25,
-    "files_parsed": 2,
+    "files_seen": 43,
+    "files_parsed": 3,
     "files_skipped": 0,
     "dirs_skipped": 1,
     "skipped_sample": [
@@ -66,31 +66,32 @@
       "coverage_gaps": 0,
       "unresolved_edges": 0,
       "extractors_reporting": 1,
-      "extraction_unresolved": 16
+      "extraction_unresolved": 17
     },
     "census": {
-      "files_walked": 25,
-      "parsed": 2,
+      "files_walked": 43,
+      "parsed": 3,
       "excluded_by_ignore": 0,
-      "excluded_by_kind": 20,
+      "excluded_by_kind": 35,
       "excluded_kinds": {
         "(no extension)": 1,
         ".claudeignore": 1,
         ".css": 1,
         ".dockerignore": 1,
+        ".docx": 2,
         ".gitignore": 1,
-        ".jpg": 8,
+        ".jpg": 21,
         ".json": 1,
         ".png": 2,
         ".svg": 1,
         ".toml": 2,
         ".webp": 1
       },
-      "skipped_with_cause": 3,
+      "skipped_with_cause": 5,
       "top_skip_causes": [
         {
           "cause": "claimed by typescript, which did not run this snapshot",
-          "count": 3
+          "count": 5
         }
       ]
     }

@@ -234,8 +234,9 @@
     }).join('')
     if (teacherIo) {
       teacherIo.disconnect()
-      var openCard = document.querySelector('.teacher.is-open')
-      if (openCard) teacherIo.observe(openCard)
+      // watch the unfolded panel (on desktop .teacher has no box of its own: display: contents)
+      var openPanel = document.querySelector('.teacher.is-open .teacher-panel')
+      if (openPanel) teacherIo.observe(openPanel)
     }
   }
 
@@ -386,7 +387,7 @@
       if (more) {
         more.focus({ preventScroll: true })
         var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (state.teacher === ti) more.closest('.teacher').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' })
+        if (state.teacher === ti) $('tch-' + ti).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' })
       }
     } else if (el.hasAttribute('data-founder')) {
       // Founder "Детальніше": unfold / fold the full bio in place

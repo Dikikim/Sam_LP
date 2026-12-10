@@ -336,8 +336,10 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .f-facts b { font-weight: 800; color: var(--blue); }
 
 /* Teachers: two cards, photo on top, facts as a checklist */
+/* Desktop: .teacher is display: contents, so both cards stay side by side in row 1 and the unfolded
+   panel opens as a full-width drawer under them (row 2). Phones: each panel sits under its own card. */
 .teachers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
-.teacher { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.teacher { display: contents; }
 .teacher-photo { margin: 10px; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--accent); display: flex; align-items: flex-end; justify-content: center; }
 .teacher:nth-child(2n) .teacher-photo { background: var(--blue); }
 .t-pic { display: block; width: 100%; height: 100%; }
@@ -353,7 +355,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .teacher-role { margin: 0; font-family: var(--font-ui); font-weight: var(--ui-w); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue-ink); }
 .teacher-text { margin: 0; font-size: 16px; color: var(--muted); }
 /* A click unfolds a teacher: the card spans the whole row, video + longer bio on the right */
-.teacher-card { display: flex; flex-direction: column; flex: 1; cursor: pointer; }
+.teacher-card { display: flex; flex-direction: column; flex: 1; cursor: pointer; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
 .teacher-more {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; padding: 0 18px;
   border: 0; border-radius: var(--radius-pill); background: var(--card); color: var(--ink); cursor: pointer;
@@ -363,8 +365,10 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .teacher-more .plus { width: 12px; height: 12px; }
 .teacher-more .plus span { width: 12px; height: 2px; top: 5px; }
 .teacher.is-open .teacher-more .plus span.v { transform: rotate(0deg); }
-.teacher.is-open { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
-.teacher-panel { display: flex; flex-direction: column; gap: 18px; padding: 10px 10px 24px 0; animation: fadeIn .45s ease both; }
+.teacher-panel {
+  grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start;
+  padding: 24px; border-radius: var(--radius); background: var(--surface); animation: fadeIn .45s ease both;
+}
 .t-about { display: flex; flex-direction: column; gap: 10px; padding: 0 8px; }
 .t-about p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .t-about .btn { align-self: flex-start; margin-top: 6px; }
@@ -586,8 +590,9 @@ details.faq.reveal.is-in[open] { transform: none; }
 
   .teachers, .reviews { margin-top: 32px; }
   .teachers, .reviews { grid-template-columns: 1fr; }
-  .teacher.is-open { display: flex; }
-  .teacher-panel { padding: 0 10px 22px; }
+  .teacher { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+  .teacher-card { border-radius: 0; }
+  .teacher-panel { grid-column: auto; grid-row: auto; display: flex; flex-direction: column; gap: 18px; padding: 0 10px 22px; border-radius: 0; }
   /* card text, tags and the "more" button centred */
   .teacher-body { align-items: center; text-align: center; }
   .t-facts { align-self: stretch; }
