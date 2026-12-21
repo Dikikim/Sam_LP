@@ -27,7 +27,7 @@
     })()
   </script>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=21">
+  <link rel="stylesheet" href="assets/css/styles.css?v=24">
 </head>
 <body>
 <!-- Icon set (stroke icons, one weight) -->
@@ -92,10 +92,7 @@
         </div>
         <div class="hero-shape">
           <div class="hero-blob">
-            <picture class="hero-person">
-              <source srcset="assets/img/sam.webp" type="image/webp">
-              <img src="assets/img/sam.png" alt="Викладач школи We Speak" width="1400" height="1378" fetchpriority="high">
-            </picture>
+            <img class="hero-mascot" src="Photo/Mascot.jpg" alt="Маскоти школи We Speak" fetchpriority="high">
           </div>
           <div class="badge"><b>70%</b><span data-i18n="cards.talkText">часу на занятті говорите ви</span></div>
         </div>
@@ -159,7 +156,11 @@
           <h2 id="reviews-h" class="h2 col-left"><span data-i18n="heads.reviews.0">Відгуки</span> <span class="hl" data-i18n="heads.reviews.1">студентів</span></h2>
           <svg class="doodle doodle-stars" aria-hidden="true" focusable="false"><use class="d-halo" href="#d-stars"/><use href="#d-stars"/></svg>
         </div>
-        <div class="reviews reveal" id="review-list"></div>
+        <div class="reviews reveal" id="review-list" role="region" aria-labelledby="reviews-h" tabindex="0"></div>
+        <div class="rev-nav" id="rev-nav">
+          <button type="button" class="rev-btn" data-rev="-1" aria-label="Попередні відгуки" data-i18n-aria="reviews.prev"><span aria-hidden="true">←</span></button>
+          <button type="button" class="rev-btn" data-rev="1" aria-label="Наступні відгуки" data-i18n-aria="reviews.next"><span aria-hidden="true">→</span></button>
+        </div>
       </div>
     </section>
 
@@ -249,7 +250,7 @@
         <li><a class="soc" href="https://www.facebook.com/share/1JaHwCmzrp/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
         <li><a class="soc" href="https://t.me/english_sam77" target="_blank" rel="noopener" aria-label="Telegram-канал" data-i18n-aria="foot.channel"><svg aria-hidden="true"><use href="#i-megaphone"/></svg></a></li>
       </ul>
-      <a class="btn btn-sm foot-cta" href="#book"><span class="emo" aria-hidden="true">🎁</span><span data-i18n="nav.cta">Безкоштовне пробне</span></a>
+      <a class="btn btn-sm foot-cta" href="#book"><span class="emo" aria-hidden="true">🎁</span><span data-i18n="mobileCta">Записатися на безкоштовне пробне</span></a>
     </div>
     </div>
   </footer>
@@ -257,7 +258,7 @@
   <a class="btn mobile-cta" href="#book"><span class="emo" aria-hidden="true">🎁</span><span data-i18n="mobileCta">Записатися на безкоштовне пробне</span></a>
 </div>
 
-<script src="assets/js/content.js?v=10"></script>
-<script src="assets/js/app.js?v=14"></script>
+<script src="assets/js/content.js?v=11"></script>
+<script src="assets/js/app.js?v=16"></script>
 </body>
 </html>

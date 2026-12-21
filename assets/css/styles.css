@@ -154,12 +154,12 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 /* Two layers: .hero-blob clips the photo, the badge sits on top of it unclipped */
 .hero-shape { position: relative; flex: 0 0 auto; width: min(36vw, 520px); aspect-ratio: 1; animation: shapeIn 1.1s var(--ease) both; }
 .hero-blob {
-  position: absolute; inset: 0; border-radius: var(--bubble); background: var(--accent); overflow: hidden;
+  position: absolute; inset: 0; border-radius: var(--bubble); background: #fff; border: 12px solid var(--accent); overflow: hidden;
   animation: morph 12s ease-in-out 1.1s infinite;
 }
-/* Sam's cutout stands on the bottom edge of the peach bubble */
-.hero-person { position: absolute; left: 4%; bottom: 0; width: 74%; animation: personIn 1s var(--ease) .35s both; }
-.hero-person img { width: 100%; height: auto; }
+/* The mascots stand on the bottom edge of the bubble. The JPG has a white background, so the bubble is white with a peach rim */
+/* negative offsets tuck the picture's own white margins under the rim, so no gap shows */
+.hero-mascot { position: absolute; left: -4%; bottom: -5%; width: 88%; max-width: none; height: auto; animation: personIn 1s var(--ease) .35s both; }
 .badge {
   position: absolute; left: 22%; top: 7%; display: flex; align-items: center; gap: 14px;
   background: #fff; color: var(--ink); border-radius: var(--radius); padding: 16px 22px;
@@ -340,7 +340,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
    panel opens as a full-width drawer under them (row 2). Phones: each panel sits under its own card. */
 .teachers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
 .teacher { display: contents; }
-.teacher-photo { margin: 10px; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--accent); display: flex; align-items: flex-end; justify-content: center; }
+.teacher-photo { flex: none; width: 210px; margin: 28px 0 0 28px; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; background: var(--accent); display: flex; align-items: flex-end; justify-content: center; }
 .teacher:nth-child(2n) .teacher-photo { background: var(--blue); }
 .t-pic { display: block; width: 100%; height: 100%; }
 .teacher-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -354,6 +354,12 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .teacher h3 { margin: 0; font-size: var(--h3); }
 .teacher-role { margin: 0; font-family: var(--font-ui); font-weight: var(--ui-w); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue-ink); }
 .teacher-text { margin: 0; font-size: 16px; color: var(--muted); }
+/* Wide screens: small photo on the left, text on the right */
+@media (min-width: 1181px) {
+  .teacher .teacher-card { flex-direction: row; }
+  .teacher-photo { margin-bottom: 28px; }
+  .teacher-body { min-width: 0; padding: 28px; }
+}
 /* A click unfolds a teacher: the card spans the whole row, video + longer bio on the right */
 .teacher-card { display: flex; flex-direction: column; flex: 1; cursor: pointer; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
 .teacher-more {
@@ -374,8 +380,18 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .t-about .btn { align-self: flex-start; margin-top: 6px; }
 
 /* Reviews */
-.reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 56px; }
-.rev { margin: 0; min-height: 300px; padding: 36px 32px; border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 22px; }
+/* One row that scrolls sideways: by itself (app.js), by swipe, scrollbar or arrows.
+   --per whole cards fit the row, so a card is never cut off at rest */
+.reviews { --per: 3; display: flex; gap: 12px; margin-top: 56px; padding-bottom: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+.reviews::-webkit-scrollbar { height: 10px; }
+.reviews::-webkit-scrollbar-track { background: var(--surface); border-radius: 999px; }
+.reviews::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
+.reviews::-webkit-scrollbar-thumb:hover { background: var(--accent-dark); }
+.rev-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.rev-btn { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 20px; line-height: 1; cursor: pointer; transition: background-color .2s ease, opacity .2s ease; }
+.rev-btn:hover { background: var(--accent-hover); }
+.rev-btn:disabled { opacity: .35; cursor: default; background: var(--accent); }
+.rev { flex: 0 0 calc((100% - (var(--per) - 1) * 12px) / var(--per)); min-width: 0; overflow-wrap: break-word; scroll-snap-align: start; margin: 0; min-height: 300px; padding: 36px 32px; border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 22px; }
 .rev:nth-child(4n+2) { background: var(--ink); color: #fff; }
 .rev:nth-child(4n+3) { background: var(--accent-light); }
 .rev:nth-child(4n+4) { background: var(--blue-light); }
@@ -386,8 +402,8 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: var(--head-w); letter-s
 .rev blockquote p + p { margin-top: .7em; }
 .rev figcaption { display: flex; align-items: center; gap: 14px; }
 .rev-ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.rev-ava { position: relative; overflow: hidden; flex: none; width: 56px; height: 56px; border-radius: var(--bubble); background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--font-head); font-weight: 600; font-size: 20px; }
-.rev strong { display: block; font-size: 16px; }
+.rev-ava { position: relative; overflow: hidden; flex: none; width: 72px; height: 72px; border-radius: var(--bubble); background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-family: var(--font-head); font-weight: 600; font-size: 26px; }
+.rev strong { display: block; font-size: 22px; line-height: 1.2; }
 .rev small { display: block; font-size: 14px; color: var(--muted); }
 .rev:nth-child(4n+2) small { color: #cdd7e3; }
 
@@ -469,7 +485,10 @@ select.field option { color: var(--ink); }
 .foot-bottom a { color: #fff; }
 .foot-bottom a:hover { color: var(--blue); }
 .foot-cta { justify-self: end; }
-.foot-bottom .foot-cta, .foot-bottom .foot-cta:hover { color: var(--on-accent); }
+.foot-bottom .foot-cta, .foot-bottom .foot-cta:hover { color: var(--ink); }
+/* yellow trial buttons: footer right (desktop) and the pinned one (phones) */
+.foot-cta, .mobile-cta { background: var(--lemon); }
+.foot-cta:hover, .mobile-cta:hover { background: var(--lemon-dark); }
 .foot-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
 .slogan { margin: 0; font-family: var(--font-head); font-weight: var(--head-w); letter-spacing: var(--head-track); text-transform: uppercase; line-height: 1.1; font-size: clamp(20px, 2.2vw, 30px); }
 .foot-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
@@ -528,6 +547,7 @@ details.faq.reveal.is-in[open] { transform: none; }
   .nav-cta { display: none; }
   .topbar.is-stuck .nav-cta { display: inline-flex; } /* room for it once the language switch folds away */
   .teachers { gap: 16px; }
+  .reviews { --per: 2; }
   .teacher-body { padding: 16px 22px 24px; }
   .pkg-info { padding: 24px 20px 18px; }
   .tile-cta { padding: 0 20px; }
@@ -554,7 +574,6 @@ details.faq.reveal.is-in[open] { transform: none; }
   .cta-stack { align-items: center; }
   .hero-note { padding-left: 0; }
   .hero-shape { width: min(86vw, 520px); }
-  .hero-person { left: 13%; }
   .badge { left: 12%; top: 6%; }
 
   .marquee { margin-top: 24px; padding: 16px 0; }
@@ -589,9 +608,12 @@ details.faq.reveal.is-in[open] { transform: none; }
   .more-btn { align-self: center; }
 
   .teachers, .reviews { margin-top: 32px; }
-  .teachers, .reviews { grid-template-columns: 1fr; }
+  .teachers { grid-template-columns: 1fr; }
+  .reviews { --per: 1; }
+  .rev-nav { justify-content: center; }
   .teacher { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
   .teacher-card { border-radius: 0; }
+  .teacher-photo { width: 190px; margin: 24px auto 0; }
   .teacher-panel { grid-column: auto; grid-row: auto; display: flex; flex-direction: column; gap: 18px; padding: 0 10px 22px; border-radius: 0; }
   /* card text, tags and the "more" button centred */
   .teacher-body { align-items: center; text-align: center; }
@@ -654,7 +676,7 @@ details.faq.reveal.is-in[open] { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .reviews { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }

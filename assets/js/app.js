@@ -428,6 +428,43 @@
       .catch(function () { done(false) })
   })
 
+  // Reviews: one row that scrolls sideways; the arrows move it by one card
+  var revList = $('review-list'), revBtns = $('rev-nav').querySelectorAll('[data-rev]')
+  function syncRevNav() {
+    var max = revList.scrollWidth - revList.clientWidth
+    $('rev-nav').hidden = max < 2
+    revBtns[0].disabled = revList.scrollLeft < 2
+    revBtns[1].disabled = revList.scrollLeft > max - 2
+  }
+  revBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = revList.querySelector('.rev')
+      if (card) revList.scrollBy({ left: Number(b.getAttribute('data-rev')) * (card.offsetWidth + 12) })
+    })
+  })
+  revList.addEventListener('scroll', syncRevNav, { passive: true })
+  window.addEventListener('resize', syncRevNav)
+
+  // Autoscroll: one card every 6 s, back to the start after the last one. It waits while the pointer or
+  // keyboard focus is on the reviews, for 10 s after a manual scroll, and stays off with reduced motion.
+  var revHold = 0
+  function holdRev() { revHold = Date.now() + 10000 }
+  ;['pointerdown', 'touchmove', 'wheel', 'keydown'].forEach(function (ev) {
+    revList.addEventListener(ev, holdRev, { passive: true })
+    $('rev-nav').addEventListener(ev, holdRev, { passive: true })
+  })
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    setInterval(function () {
+      var box = revList.getBoundingClientRect()
+      var card = revList.querySelector('.rev')
+      if (!card || document.hidden || Date.now() < revHold || box.bottom < 0 || box.top > window.innerHeight) return
+      if (document.querySelector('#review-list:hover, #rev-nav:hover, #review-list:focus-visible, #rev-nav :focus-visible')) return
+      var atEnd = revList.scrollLeft > revList.scrollWidth - revList.clientWidth - 2
+      if (atEnd) revList.scrollTo({ left: 0 })
+      else revList.scrollBy({ left: card.offsetWidth + 12 })
+    }, 6000)
+  }
+
   // Highlight the menu link of the section in view
   var SPY = ['teachers', 'prices', 'reviews', 'faq']
   if ('IntersectionObserver' in window) {
@@ -466,4 +503,5 @@
 
   $('year').textContent = new Date().getFullYear()
   renderAll()
+  syncRevNav()
 })()
