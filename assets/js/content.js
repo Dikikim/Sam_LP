@@ -114,7 +114,7 @@ const COPY = {
       less: 'Згорнути',
       items: [
         {
-          name: 'Святослав', role: 'Засновник · founder',
+          name: 'Святослав', role: 'Засновник',
           quote: 'Для мене англійська — це не просто мова, а ресурс для росту, подорожей і крутих знайомств. У We Speak ми відкидаємо все зайве і прокачуємо мову, якою реально спілкуються носії.',
           facts: ['**10+ років** досвіду викладання', 'Рівень **C1** та сертифікат **TEFL/TESOL**', 'Жив у **США** та 2 роки викладав англійську в **Китаї**'],
           about: [
@@ -126,13 +126,13 @@ const COPY = {
           ],
         },
         {
-          name: 'Єлизавета', role: 'Співзасновниця · co-founder',
-          quote: 'На моїх уроках ми не зубримо правила заради правил, а готуємося до ваших реальних ситуацій: співбесіди з іноземним роботодавцем, листа колезі, small talk на конференції чи розмови з орендодавцем після переїзду. Приходьте на пробний урок: визначимо ваш рівень, зʼясуємо, в яких ситуаціях вам потрібна англійська, і складемо план саме під них.',
-          facts: ['Досвід викладання **понад 3 роки**', 'Допомогла **50+ студентам** з різними цілями (переїзд, робота за кордоном, іспити, подорожі)', 'Відповідаю за методику та контроль якості уроків, викладаю **General / Business / IT English**, а також готую до іспитів (**IELTS / CELPIP / НМТ / ЄВІ**)'],
+          name: 'Єлизавета', role: 'Співзасновниця',
+          quote: 'Перша поїздка за кордон показала мені: без англійської світ стає вужчим. Тепер я допомагаю іншим зробити його ширшим, з упевненістю говорити на співбесіді, в подорожі чи після переїзду.',
+          facts: ['Досвід викладання **понад 3 роки**', 'Допомогла **50+ студентам** з різними цілями (переїзд, робота за кордоном, іспити, подорожі)', 'Відповідає за методику та контроль якості уроків, викладає **General / Business / IT English**, а також готує до іспитів (**IELTS / CELPIP / НМТ / ЄВІ**)'],
           about: [
-            'Привіт! My name’s Єлизавета, я є кофаундеркою онлайн-школи англійської мови We Speak. Моя любов до мови почалася у 2019 році, коли я вперше побувала за кордоном і зрозуміла, що без англійської мови життєвий досвід буде дуже обмеженим. Викладаю вже 3 роки, за цей час допомогла 50+ студентам з різними цілями (переїзд, робота за кордоном, іспити, подорожі). Окрім викладання, я працюю у маркетингу, тож добре розумію, які ключові фрази та розмовна лексика можуть вам знадобитися у Business English або IT. Англійська для мене — робоча мова: я щодня використовую її в листуванні та спілкуванні з іноземцями.',
-            'У школі відповідаю за методику та контроль якості уроків, викладаю General / Business / IT English, а також готую до іспитів (IELTS / CELPIP / НМТ / ЄВІ).',
-            'На моїх уроках ми не зубримо правила заради правил, а готуємося до ваших реальних ситуацій: співбесіди з іноземним роботодавцем, листа колезі, small talk на конференції чи розмови з орендодавцем після переїзду. Приходьте на пробний урок: визначимо ваш рівень, зʼясуємо, в яких ситуаціях вам потрібна англійська, і складемо план саме під них.',
+            'Привіт! My name’s Єлизавета, я є співзасновницею онлайн-школи англійської мови We Speak. 👋 Моя любов до мови почалася у 2019 році, коли я вперше побувала за кордоном і зрозуміла, що без англійської мови життєвий досвід буде дуже обмеженим. 🌍 Викладаю вже 3 роки, за цей час допомогла 50+ студентам з різними цілями (переїзд, робота за кордоном, іспити, подорожі). 🚀 Окрім викладання, я працюю у маркетингу, тож добре розумію, які ключові фрази та розмовна лексика можуть вам знадобитися у Business English або IT. Англійська для мене — робоча мова: я щодня використовую її в листуванні та спілкуванні з іноземцями. 💻',
+            'У школі відповідаю за методику та контроль якості уроків, викладаю General / Business / IT English, а також готую до іспитів (IELTS / CELPIP / НМТ / ЄВІ). 🎓',
+            'На моїх уроках ми не зубримо правила заради правил, а готуємося до ваших реальних ситуацій: співбесіди з іноземним роботодавцем, листа колезі, small talk на конференції чи розмови з орендодавцем після переїзду. Приходьте на пробний урок: визначимо ваш рівень, зʼясуємо, в яких ситуаціях вам потрібна англійська, і складемо план саме під них. ✨',
           ],
         },
       ],
@@ -146,23 +146,25 @@ const COPY = {
       videoTitle: 'Відео-знайомство',
       items: [
         { name: 'Анна', role: 'Викладачка англійської',
-          facts: ['Досвід викладання **понад 2,5 роки**', 'Працює зі студентами рівнів **A1–B2+**', 'Викладає **General English**, а також готує до британських іспитів **MOCK** та **GCSE**'],
+          facts: ['Досвід викладання **3 роки**', 'Працює зі студентами рівнів **A1–B2+**', 'Викладає **General English**, а також готує до британських іспитів **MOCK** та **GCSE**'],
           about: [
             'Привіт! My name’s Анна, і я викладачка англійської мови. Моя любов до мови почалася у 12 років, коли мені випала нагода пожити разом з американськими підлітками. Саме тоді я на власному досвіді відчула, скільки нових можливостей відкриває знання іноземної мови, і почала вивчати англійську поглиблено.',
-            'Викладаю вже більше 2,5 років — працюю зі студентами рівнів A1–B2+ під різні запити: від подолання мовного барʼєра до спілкування в повсякденному житті та подорожах. Зараз я закінчую здобувати освіту в КНУ імені Тараса Шевченка, а англійська давно стала для мене невідʼємною частиною щоденної рутини, навчання та спілкування з іноземцями. Викладаю загальну англійську (General English), а також допомагаю в підготовці до британських іспитів MOCK та GCSE.',
+            'Викладаю вже 3 роки —працюю зі студентами рівнів A1–B2+ під різні запити: від подолання мовного барʼєра до спілкування в повсякденному житті та подорожах. Зараз я закінчую здобувати освіту в КНУ імені Тараса Шевченка, а англійська давно стала для мене невідʼємною частиною щоденної рутини, навчання та спілкування з іноземцями. Викладаю загальну англійську (General English), а також допомагаю в підготовці до британських іспитів MOCK та GCSE.',
             'Для мене англійська — це не набір сухих правил, а живий інструмент, яким хочеться користуватися щодня. Ми розвиваємо саме ті навички, які потрібні вам тут і зараз: щоб вільно заговорити з іноземцями, почуватися впевнено в поїздках чи успішно скласти тести. Приходьте на пробне заняття — визначимо ваш рівень і прокладемо маршрут до вільного володіння мовою.',
           ] },
         { name: 'Єлизавета', role: 'Співзасновниця We Speak',
-          facts: ['Досвід викладання **понад 3 роки**', 'Допомогла **50+ студентам** з різними цілями (переїзд, робота за кордоном, іспити, подорожі)', 'Відповідаю за методику та контроль якості уроків, викладаю **General / Business / IT English**, а також готую до іспитів (**IELTS / CELPIP / НМТ / ЄВІ**)'],
+          facts: ['Досвід викладання **понад 3 роки**', 'Допомогла **50+ студентам** з різними цілями (переїзд, робота за кордоном, іспити, подорожі)', 'Відповідає за методику та контроль якості уроків, викладає **General / Business / IT English**, а також готує до іспитів (**IELTS / CELPIP / НМТ / ЄВІ**)'],
           about: [
-            'Привіт! My name’s Єлизавета, я є кофаундеркою онлайн-школи англійської мови We Speak. Моя любов до мови почалася у 2019 році, коли я вперше побувала за кордоном і зрозуміла, що без англійської мови життєвий досвід буде дуже обмеженим. Викладаю вже 3 роки, за цей час допомогла 50+ студентам з різними цілями (переїзд, робота за кордоном, іспити, подорожі). Окрім викладання, я працюю у маркетингу, тож добре розумію, які ключові фрази та розмовна лексика можуть вам знадобитися у Business English або IT. Англійська для мене — робоча мова: я щодня використовую її в листуванні та спілкуванні з іноземцями.',
-            'У школі відповідаю за методику та контроль якості уроків, викладаю General / Business / IT English, а також готую до іспитів (IELTS / CELPIP / НМТ / ЄВІ).',
-            'На моїх уроках ми не зубримо правила заради правил, а готуємося до ваших реальних ситуацій: співбесіди з іноземним роботодавцем, листа колезі, small talk на конференції чи розмови з орендодавцем після переїзду. Приходьте на пробний урок: визначимо ваш рівень, зʼясуємо, в яких ситуаціях вам потрібна англійська, і складемо план саме під них.',
+            'Привіт! My name’s Єлизавета, я є співзасновницею онлайн-школи англійської мови We Speak. 👋 Моя любов до мови почалася у 2019 році, коли я вперше побувала за кордоном і зрозуміла, що без англійської мови життєвий досвід буде дуже обмеженим. 🌍 Викладаю вже 3 роки, за цей час допомогла 50+ студентам з різними цілями (переїзд, робота за кордоном, іспити, подорожі). 🚀 Окрім викладання, я працюю у маркетингу, тож добре розумію, які ключові фрази та розмовна лексика можуть вам знадобитися у Business English або IT. Англійська для мене — робоча мова: я щодня використовую її в листуванні та спілкуванні з іноземцями. 💻',
+            'У школі відповідаю за методику та контроль якості уроків, викладаю General / Business / IT English, а також готую до іспитів (IELTS / CELPIP / НМТ / ЄВІ). 🎓',
+            'На моїх уроках ми не зубримо правила заради правил, а готуємося до ваших реальних ситуацій: співбесіди з іноземним роботодавцем, листа колезі, small talk на конференції чи розмови з орендодавцем після переїзду. Приходьте на пробний урок: визначимо ваш рівень, зʼясуємо, в яких ситуаціях вам потрібна англійська, і складемо план саме під них. ✨',
           ] },
       ],
     },
     // Reviews: \n starts a new paragraph. role may be ''.
     reviews: {
+      prev: 'Попередні відгуки',
+      next: 'Наступні відгуки',
       items: [
         { name: 'Тетяна', role: '', quote: 'Завдяки заняттям із Лізою мені стало значно легше спілкуватися англійською. Вона змогла пояснити складні речі простими словами, допомогла зрозуміти логіку мови, а головне — навчила застосовувати отримані знання на практиці. Для мене це величезний прогрес!\nЯ надзвичайно задоволена своїм викладачем. Особливо ціную її гнучкість, терплячість та професіоналізм.\nЩиро бажаю вашій школі успіхів, розвитку та процвітання! ❤️' },
         { name: 'Лілія', role: '', quote: 'Мені подобається те що урок завжди розпочинається з говоріння, потім виправлення помилок. Ще подобається те що даєте договорити до кінця а вже потім виправляєте, так як іноді мені важко висловити думку то напевно виправлення серед розмови will makes me totally lost 😊' },
@@ -183,14 +185,14 @@ const COPY = {
       valid: 'діє # днів',
       save: 'економія',
       popular: 'Найпопулярніший',
-      max: 'Макс вигода',
+      max: 'Найвигідніший',
       choose: 'Обрати',
       names: { solo: 'Індивідуальні', pair: 'Парні заняття', biz: 'Бізнес / IT', exam: 'Іспити' },
       lines: {
         solo: ['55 хвилин сам на сам із викладачем', 'План під вашу мету', 'Графік під ваш темп життя'],
         pair: ['55 хвилин, ціна з однієї людини', 'Навчайтеся з другом або партнером', 'Говорити вдвох легше й веселіше'],
         biz: ['55 хвилин, індивідуально', 'Співбесіди, дзвінки, презентації, листи', 'Лексика вашої сфери: бізнес чи IT'],
-        exam: ['55 хвилин, індивідуально', 'IELTS, TOEFL, НМТ, ЄВІ, US Citizenship', 'Пробні тести з фідбеком'],
+        exam: ['55 хвилин, індивідуально', 'IELTS, TOEFL, CELPIP, MOCK, GCSE, НМТ, ЄВІ, US Citizenship', 'Пробні тести з фідбеком'],
       },
       trialStrong: 'Перше заняття — безкоштовно',
       trial: '(окрім іспитів та бізнес-англійської). Визначаємо рівень, ставимо мету, і ви відчуваєте формат ще до купівлі пакета.',
@@ -296,12 +298,12 @@ const COPY = {
         },
         {
           name: 'Yelyzaveta', role: 'Co-founder',
-          quote: "In my lessons we don't memorise rules for the sake of rules — we prepare for your real situations: a job interview with a foreign employer, an email to a colleague, small talk at a conference or a talk with your landlord after a move. Come to a trial lesson: we'll find your level, work out where you need English and build a plan around exactly that.",
+          quote: 'My first trip abroad showed me that without English, the world gets smaller. Now I help others make theirs wider and speak with confidence at an interview, on a trip or after a move.',
           facts: ['**3+ years** of teaching experience', 'Has helped **50+ students** with different goals (moving abroad, working abroad, exams, travel)', 'In charge of methodology and lesson quality; teaches **General / Business / IT English** and prepares students for exams (**IELTS / CELPIP / НМТ / ЄВІ**)'],
           about: [
-            "Hi! My name's Yelyzaveta, and I'm a co-founder of the We Speak online English school. My love for the language began in 2019, when I went abroad for the first time and realised that without English my life experience would be very limited. I've been teaching for 3 years and have helped 50+ students with different goals (moving abroad, working abroad, exams, travel). Besides teaching, I work in marketing, so I know which key phrases and conversational vocabulary you may need in Business English or IT. English is my working language: I use it every day in emails and conversations with people from abroad.",
-            "At the school I'm in charge of methodology and lesson quality, I teach General / Business / IT English and prepare students for exams (IELTS / CELPIP / НМТ / ЄВІ).",
-            "In my lessons we don't memorise rules for the sake of rules — we prepare for your real situations: a job interview with a foreign employer, an email to a colleague, small talk at a conference or a talk with your landlord after a move. Come to a trial lesson: we'll find your level, work out where you need English and build a plan around exactly that.",
+            "Hi! My name's Yelyzaveta, and I'm a co-founder of the We Speak online English school. 👋 My love for the language began in 2019, when I went abroad for the first time and realised that without English my life experience would be very limited. 🌍 I've been teaching for 3 years and have helped 50+ students with different goals (moving abroad, working abroad, exams, travel). 🚀 Besides teaching, I work in marketing, so I know which key phrases and conversational vocabulary you may need in Business English or IT. English is my working language: I use it every day in emails and conversations with people from abroad. 💻",
+            "At the school I'm in charge of methodology and lesson quality, I teach General / Business / IT English and prepare students for exams (IELTS / CELPIP / НМТ / ЄВІ). 🎓",
+            "In my lessons we don't memorise rules for the sake of rules — we prepare for your real situations: a job interview with a foreign employer, an email to a colleague, small talk at a conference or a talk with your landlord after a move. Come to a trial lesson: we'll find your level, work out where you need English and build a plan around exactly that. ✨",
           ],
         },
       ],
@@ -314,22 +316,24 @@ const COPY = {
       videoTitle: 'Meet the teacher',
       items: [
         { name: 'Anna', role: 'English teacher',
-          facts: ['**2.5+ years** of teaching experience', 'Works with students at levels **A1–B2+**', 'Teaches **General English** and prepares students for the British **MOCK** and **GCSE** exams'],
+          facts: ['**3 years** of teaching experience', 'Works with students at levels **A1–B2+**', 'Teaches **General English** and prepares students for the British **MOCK** and **GCSE** exams'],
           about: [
             "Hi! My name's Anna, and I'm an English teacher. My love for the language began when I was 12 and had the chance to live with American teenagers. That's when I felt first-hand how many new doors a foreign language opens, and I started studying English in depth.",
-            "I've been teaching for more than 2.5 years, working with students at levels A1–B2+ on all kinds of goals: from breaking the language barrier to everyday conversation and travel. I'm finishing my degree at Taras Shevchenko National University of Kyiv, and English has long been part of my daily routine, my studies and my conversations with people from abroad. I teach General English and help students prepare for the British MOCK and GCSE exams.",
+            "I've been teaching for 3 years, working with students at levels A1–B2+ on all kinds of goals: from breaking the language barrier to everyday conversation and travel. I'm finishing my degree at Taras Shevchenko National University of Kyiv, and English has long been part of my daily routine, my studies and my conversations with people from abroad. I teach General English and help students prepare for the British MOCK and GCSE exams.",
             "For me, English isn't a set of dry rules but a living tool you want to use every day. We build exactly the skills you need here and now: to talk freely with people from abroad, feel confident when travelling or pass your tests. Come to a trial lesson — we'll find your level and map out the route to fluent English.",
           ] },
         { name: 'Yelyzaveta', role: 'Co-founder of We Speak',
           facts: ['**3+ years** of teaching experience', 'Has helped **50+ students** with different goals (moving abroad, working abroad, exams, travel)', 'In charge of methodology and lesson quality; teaches **General / Business / IT English** and prepares students for exams (**IELTS / CELPIP / НМТ / ЄВІ**)'],
           about: [
-            "Hi! My name's Yelyzaveta, and I'm a co-founder of the We Speak online English school. My love for the language began in 2019, when I went abroad for the first time and realised that without English my life experience would be very limited. I've been teaching for 3 years and have helped 50+ students with different goals (moving abroad, working abroad, exams, travel). Besides teaching, I work in marketing, so I know which key phrases and conversational vocabulary you may need in Business English or IT. English is my working language: I use it every day in emails and conversations with people from abroad.",
-            "At the school I'm in charge of methodology and lesson quality, I teach General / Business / IT English and prepare students for exams (IELTS / CELPIP / НМТ / ЄВІ).",
-            "In my lessons we don't memorise rules for the sake of rules — we prepare for your real situations: a job interview with a foreign employer, an email to a colleague, small talk at a conference or a talk with your landlord after a move. Come to a trial lesson: we'll find your level, work out where you need English and build a plan around exactly that.",
+            "Hi! My name's Yelyzaveta, and I'm a co-founder of the We Speak online English school. 👋 My love for the language began in 2019, when I went abroad for the first time and realised that without English my life experience would be very limited. 🌍 I've been teaching for 3 years and have helped 50+ students with different goals (moving abroad, working abroad, exams, travel). 🚀 Besides teaching, I work in marketing, so I know which key phrases and conversational vocabulary you may need in Business English or IT. English is my working language: I use it every day in emails and conversations with people from abroad. 💻",
+            "At the school I'm in charge of methodology and lesson quality, I teach General / Business / IT English and prepare students for exams (IELTS / CELPIP / НМТ / ЄВІ). 🎓",
+            "In my lessons we don't memorise rules for the sake of rules — we prepare for your real situations: a job interview with a foreign employer, an email to a colleague, small talk at a conference or a talk with your landlord after a move. Come to a trial lesson: we'll find your level, work out where you need English and build a plan around exactly that. ✨",
           ] },
       ],
     },
     reviews: {
+      prev: 'Previous reviews',
+      next: 'Next reviews',
       items: [
         { name: 'Tetiana', role: '', quote: "Thanks to my lessons with Liza, speaking English has become much easier for me. She explained complex things in simple words, helped me understand the logic of the language and, most importantly, taught me to use what I learned in practice. For me that's huge progress!\nI'm extremely happy with my teacher. I especially value her flexibility, patience and professionalism.\nI sincerely wish your school success, growth and prosperity! ❤️" },
         { name: 'Liliia', role: '', quote: "I like that every lesson starts with speaking, and then we go through the mistakes. I also like that you let me finish before correcting me — sometimes it's hard for me to put a thought into words, so corrections in the middle of a conversation would get me totally lost 😊" },
@@ -354,7 +358,7 @@ const COPY = {
         solo: ['55 minutes, just you and the teacher', 'A plan built around your goal', 'Schedule that moves with you'],
         pair: ['55 minutes, price per person', 'Learn with a friend or partner', 'Talking is easier, and more fun, with two'],
         biz: ['55 minutes, one-to-one', 'Interviews, calls, presentations, emails', 'The vocabulary of your field: business or IT'],
-        exam: ['55 minutes, one-to-one', 'IELTS, TOEFL, НМТ, ЄВІ, US Citizenship', 'Mock tests with feedback'],
+        exam: ['55 minutes, one-to-one', 'IELTS, TOEFL, CELPIP, MOCK, GCSE, НМТ, ЄВІ, US Citizenship', 'Mock tests with feedback'],
       },
       trialStrong: 'Your first lesson is free',
       trial: '(not available for exams & business). We find your level, set a goal and you see how lessons feel before buying a package.',

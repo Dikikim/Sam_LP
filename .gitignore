@@ -3,6 +3,7 @@
 Photo/*
 !Photo/photos/
 !Photo/Feedbacks/
+!Photo/Mascot.jpg
 
 .DS_Store
 Thumbs.db
