@@ -5,5 +5,4 @@ Photo/*
 !Photo/photos/**
 !Photo/Feedbacks
 !Photo/Feedbacks/**
-!Photo/Mascot.jpg
 .git

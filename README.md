@@ -1,48 +1,35 @@
-# We Speak — landing page
+# We Speak
 
-One-page bilingual (UA/EN) site for the We Speak online English school.
-Plain HTML, CSS and JavaScript: **no build step, nothing to install**.
+A Ukrainian and English landing page in plain HTML, CSS and JavaScript. No build step is required. Serve the project root locally with `python -m http.server 8462 --bind 127.0.0.1` or open index.html.
 
-## Open it
+The latest local release is `WeSpeak-Netlify-updated.zip`. The earlier `WeSpeak-Netlify.zip` is unchanged. Both archives are snapshots. Rebuild the release after further edits.
 
-- Double-click `index.html`, or
-- deploy the folder as-is (Netlify, Fly.io, any static host).
+## Sending a client preview
 
-## Where to edit
+Send `WeSpeak.html` by itself. Save it to disk and open it in a browser with JavaScript enabled. Built-in attachment viewers may disable the interactions. All site images, fonts, styles, scripts and both legal documents are embedded. Only external links and Telegram require internet access. No client form submissions go to Netlify in this copy.
 
-| What | File |
-| --- | --- |
-| All text (both languages), prices, links | `assets/js/content.js` |
-| Page structure | `index.html` |
-| Colours, layout, animation, mobile styles | `assets/css/styles.css` |
-| Interactive parts (language, goals, steps, prices, form) | `assets/js/app.js` |
-| Photos | `assets/img/` (`sam.webp` + `sam.png` fallback) |
-| Teacher photos | `TEACHER_PHOTOS` in `assets/js/content.js` (put files in `assets/img/photos/`; `null` = empty frame) |
-| "How learning works" pictures | files in `Photo/photos/`, listed in `STEP_IMAGES` in `assets/js/content.js` (prompts: `IMAGE-PROMPTS.md`) |
-| Founder video | `FOUNDER_VIDEO` in `assets/js/content.js` (YouTube link or `.mp4` path) |
-| Teacher videos and longer bios (shown when a card is clicked) | `TEACHER_VIDEOS` and `teachers.items[].about` in `assets/js/content.js` |
-| Offer agreement, privacy policy | `offer.html`, `privacy.html` |
-| Achievements, teachers, reviews | `achievements`, `teachers`, `reviews` in `assets/js/content.js` |
+Run `node tools/export-client.cjs` from the project folder to rebuild the single HTML file after editing the source. Keep the standalone file separate from the hosting ZIP.
 
-## Colours and fonts
+## Editing
 
-- Main colour peach (`--accent`), accent light blue (`--blue`), lemon (`--lemon`) only for the "most popular" package, set at the top of `styles.css`.
-- Two font variants: **A** Unbounded + Manrope (default, like SpeakEasy) and **B** Oswald + Open Sans (like SkorykEd).
-  Open the page with `?font=b` to see B. To make B the default, change `var v = 'a'` to `'b'` in the `<head>` script of `index.html`.
+- `index.html` contains the page structure, SVG drawings and Netlify form.
+- `assets/js/content.js` contains both languages, teacher profiles, reviews, package prices, social links, examples and lesson photos. Each price row contains lesson count, price per lesson per person, weekly frequency and days of validity. Each review highlight must be an exact excerpt of the first paragraph. The two founder cards and two teacher cards share three biographies. The three earlier reviews in `reviews.profiles` have matching images in `Photo/Feedbacks/`. The four in `reviews.items` have no avatar. The project contains generation prompts for the three earlier portraits, so verify the testimonials and photo permissions before publishing.
+- To add a teacher introduction, replace the matching null entry in `videos` with a local video path in portrait order. The profile only shows the player when a video is available. Include those files in the release.
+- `assets/css/styles.css` contains the brand palette, responsive layout and animations. Motion follows the operating system’s reduced motion setting.
+- `assets/js/app.js` controls language selection, lesson panels, profiles, reviews, pricing, FAQ and booking.
+- `assets/img/` holds portraits and the favicon. Keep both the original JPEGs and the transparent PNGs for Liza and Anna. The founders, teachers and profile dialogs use the transparent PNGs directly in both the web and offline versions. Copies are in `Photo/Liza.png` and `Photo/Anna.png`. The practice section uses the original 2×2 image in `assets/img/practice/everyday-moments.webp`. Its four quadrants match the goal order of work, travel, exams and everyday conversation. The original booking mascot is in `assets/img/practice/mascot.jpg`. Six lesson photos are in `Photo/photos/`.
+- `offer.html` and `privacy.html` contain the original Ukrainian legal text.
 
-The original 43 MB photo in `Photo/` is kept out of git; the site uses the
-web-sized copies in `assets/img/`.
+Use `?lang=ua` or `?lang=en` to open a specific language. The switch also stores the choice locally when the browser allows it.
 
-## Deploy
+## Booking
 
-- **Netlify:** `netlify.toml` publishes the folder with no build.
-  The booking form uses **Netlify Forms**: submissions appear in the Netlify
-  dashboard under *Forms → trial* (turn on form detection in site settings
-  if it is off, and add an email notification there).
-- **Fly.io:** `Dockerfile` serves `index.html` + `assets/` on port 8080.
+Teacher preference and package choice follow the visitor between languages. Changing the format clears an incompatible package. Booking from a teacher profile selects the preferred teacher, which can also be changed in the form.
 
-## Before launch
+On a .netlify.app hostname the trial form submits to Netlify Forms. Enable form detection in the site settings and check delivery in Forms under trial. On other hosts, including Sites and local previews, the button opens an unsent draft for @english_sam7 in Telegram. The visitor sends it manually. To use Netlify Forms on a custom Netlify domain, include that hostname in the netlify check in app.js.
 
-- Fill in everything still in `[brackets]` in `assets/js/content.js`
-  (trial length, cancellation rule, age, payment terms, achievements, teachers, student reviews).
-- The trial lesson is free (except exams & business).
+## Deployment and review
+
+The static deployment needs the three HTML files, assets/css, assets/js, the favicon, assets/fonts, portraits, mascot and practice image in assets/img, Photo/photos and Photo/Feedbacks. Exclude private project files and unused originals. Manrope, Caveat and Unbounded are stored locally as variable WOFF2 files from Fontsource. Their licenses are included in assets/fonts/fonts.css.
+
+Confirm the minimum purchase size before the next public release. The published rates include four and six lessons while the supplied agreement in section 5.3 refers to prepayment for at least eight.
